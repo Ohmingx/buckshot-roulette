@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "beckett": {
+            "serverUrl": "http://127.0.0.1:8770/mcp",
+            "headers": {
+                "Authorization": "307593ef91a62c60bd3afa6cb718e4a8"
+            },
+            "timeoutSeconds": 300
+        }
+    }
+}
