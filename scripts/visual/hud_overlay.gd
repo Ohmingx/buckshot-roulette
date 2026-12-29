@@ -14,6 +14,7 @@ var _hint_label: Label
 var _aim_bar: HBoxContainer
 var _end_panel: PanelContainer
 var _end_title: Label
+var _fade_rect: ColorRect
 var _toast_serial: int = 0
 
 
@@ -65,6 +66,15 @@ func show_match_end(player_won: bool) -> void:
 func hide_match_end() -> void:
 	if _end_panel != null:
 		_end_panel.visible = false
+
+
+func pulse_blackout(hold_seconds: float = 0.28) -> void:
+	if _fade_rect == null:
+		return
+	_fade_rect.color.a = 0.92
+	var tw: Tween = create_tween()
+	tw.tween_interval(hold_seconds)
+	tw.tween_property(_fade_rect, "color:a", 0.0, 0.35).set_trans(Tween.TRANS_QUAD)
 
 
 func _build_ui() -> void:
@@ -159,3 +169,9 @@ func _build_ui() -> void:
 	btn_restart.text = "Play Again"
 	btn_restart.pressed.connect(func() -> void: restart_match_pressed.emit())
 	vbox.add_child(btn_restart)
+
+	_fade_rect = ColorRect.new()
+	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_fade_rect)

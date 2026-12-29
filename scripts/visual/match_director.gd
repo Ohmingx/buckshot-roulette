@@ -10,6 +10,7 @@ extends Node
 @export var hud: HUDOverlay
 @export var audio: AudioDirector
 @export var items_presenter: TableItemsPresenter
+@export var camera_rig: CameraRig
 @export var start_round_override: int = 1
 
 var _aiming_shotgun: bool = false
@@ -44,6 +45,8 @@ func _resolve_dependencies() -> void:
 		audio = get_node_or_null("AudioDirector") as AudioDirector
 	if items_presenter == null:
 		items_presenter = get_node_or_null("TableItemsPresenter") as TableItemsPresenter
+	if camera_rig == null:
+		camera_rig = get_node_or_null("CameraRig") as CameraRig
 
 
 func _begin_match() -> void:
@@ -99,13 +102,16 @@ func _on_match_started() -> void:
 		dealer_rig.set_cuffed(false)
 
 
-func _on_round_started(round_number: int, _max_hp: int, _items_per_load: int, _has_sudden_death: bool) -> void:
+func _on_round_started(round_number: int, _max_hp: int, items_per_load: int, has_sudden_death: bool) -> void:
 	_aiming_shotgun = false
+	if camera_rig != null:
+		camera_rig.tilt_for_aim(false)
 	if items_presenter != null and controller != null:
 		items_presenter.sync_items(controller.state.player_items, controller.state.dealer_items)
 	if hud != null:
 		hud.set_aim_prompt_visible(false)
-		hud.show_toast("ROUND %d" % round_number, 1.5)
+		var subtitle: String = "FINAL ROUND" if has_sudden_death else ("ITEMS UNLOCKED" if items_per_load > 0 else "DOUBLE OR NOTHING")
+		hud.show_toast("ROUND %d — %s" % [round_number, subtitle], 1.6)
 	_refresh_status()
 
 
@@ -219,7 +225,10 @@ func _on_round_ended(round_number: int, winner: int) -> void:
 		var who: String = "YOU" if winner == int(GameTypes.TurnOwner.PLAYER) else "DEALER"
 		if hud != null:
 			hud.show_toast("ROUND %d WON BY %s" % [round_number, who], 1.8)
-		await get_tree().create_timer(1.8).timeout
+		await get_tree().create_timer(1.5).timeout
+		if hud != null:
+			hud.pulse_blackout(0.35)
+		await get_tree().create_timer(0.3).timeout
 		if controller != null and controller.state.phase == GameTypes.RoundPhase.ROUND_OVER:
 			controller.advance_to_next_round()
 
@@ -272,6 +281,8 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 
 	if target_kind == "shotgun" and not _aiming_shotgun:
 		_aiming_shotgun = true
+		if camera_rig != null:
+			camera_rig.tilt_for_aim(true)
 		if shotgun_rig != null:
 			shotgun_rig.set_highlighted(true)
 		if hud != null:
@@ -292,6 +303,8 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 
 func _cancel_aim() -> void:
 	_aiming_shotgun = false
+	if camera_rig != null:
+		camera_rig.tilt_for_aim(false)
 	if shotgun_rig != null:
 		shotgun_rig.set_highlighted(false)
 	if dealer_rig != null:
@@ -368,6 +381,8 @@ func _execute_shot_sequence(shooter: GameTypes.TurnOwner, target: GameTypes.Shoo
 	if shotgun_rig != null:
 		await shotgun_rig.animate_aim_and_fire(shooter, target, shell)
 		shotgun_rig.set_sawed(false)
+	if camera_rig != null:
+		camera_rig.tilt_for_aim(false)
 
 	if hud != null:
 		var shell_word: String = "LIVE!" if shell == GameTypes.ShellType.LIVE else "BLANK"
@@ -387,8 +402,13 @@ func _on_shotgun_fired_impact(_shooter: int, target: int, shell_type: int) -> vo
 			audio.play_shot_blank()
 		audio.play_shell_eject()
 
-	if is_live and target == int(GameTypes.ShootTarget.DEALER) and dealer_rig != null:
-		dealer_rig.animate_hit_recoil()
+	if is_live:
+		if camera_rig != null:
+			camera_rig.punch_shake(0.11 if target == int(GameTypes.ShootTarget.PLAYER) else 0.065)
+		if target == int(GameTypes.ShootTarget.PLAYER) and hud != null:
+			hud.pulse_blackout(0.24)
+		elif target == int(GameTypes.ShootTarget.DEALER) and dealer_rig != null:
+			dealer_rig.animate_hit_recoil()
 
 
 func _on_restart_pressed() -> void:

@@ -31,6 +31,6 @@
   - **Files:** `res://scripts/visual/item_prop_factory.gd`, `res://scripts/visual/table_items_presenter.gd`, `res://scripts/visual/match_director.gd`, `res://scenes/main.tscn`
   - **Verification Note:** Verified Round 3 item spawning/shell tray and Round 1 default start via Beckett `play_scene`, `game_logs`, `logs_read`, and `screenshot`; fixed transient shell-tray material lifecycle error and confirmed 0 errors.
 
-- [ ] **Milestone 6: 3-Round Escalation, Sudden Death & Match Reset Polish**
-  - **Files:** `res://scripts/visual/camera_rig.gd`, `res://scripts/visual/charge_monitor.gd`, `res://scripts/visual/hud_overlay.gd`, `res://scenes/main.tscn`
-  - **Verification Note:** _Pending_
+- [x] **Milestone 6: 3-Round Escalation, Sudden Death & Match Reset Polish**
+  - **Files:** `res://scripts/visual/camera_rig.gd`, `res://scripts/visual/charge_monitor.gd`, `res://scripts/visual/hud_overlay.gd`, `res://scripts/visual/match_director.gd`, `res://scenes/main.tscn`
+  - **Verification Note:** Verified `res://scenes/main.tscn` (`play_scene`, `game_logs`, `logs_read`, `screenshot`) and `res://tests/test_runner.tscn` (`96` core + `142` AI assertions passed) with 0 errors.

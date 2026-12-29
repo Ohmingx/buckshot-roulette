@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cdqilfmdau44n" path="res://scripts/core/game_controller.gd" id="1_ctrl"]
 [ext_resource type="Shader" uid="uid://qjrl6fifem1k" path="res://shaders/retro_horror.gdshader" id="2_shader"]
 [ext_resource type="Script" uid="uid://cl7mmtc34qf1f" path="res://scripts/visual/shotgun_rig.gd" id="3_choun"]
+[ext_resource type="Script" uid="uid://ck1pprp2ovya3" path="res://scripts/visual/camera_rig.gd" id="3_ya4ey"]
 [ext_resource type="Script" uid="uid://b6s6d5a3ijk20" path="res://scripts/visual/dealer_rig.gd" id="4_ya4ey"]
 [ext_resource type="Script" uid="uid://cvpd8kq5du2ly" path="res://scripts/audio/audio_director.gd" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://b4dwk8lufbdnv" path="res://scripts/visual/table_raycaster.gd" id="7_trceg"]
@@ -259,6 +260,7 @@ omni_range = 4.0
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1967967515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 1.08)
+script = ExtResource("3_ya4ey")
 
 [node name="PlayerCamera" type="Camera3D" parent="CameraRig" unique_id=666780965]
 transform = Transform3D(1, 0, 0, 0, 0.96126, 0.27564, 0, -0.27564, 0.96126, 0, 0, 0)

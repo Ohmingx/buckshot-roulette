@@ -13,11 +13,19 @@ var _mat_lit_player: StandardMaterial3D
 var _mat_lit_dealer: StandardMaterial3D
 var _mat_unlit: StandardMaterial3D
 var _mat_sudden: StandardMaterial3D
+var _pulse_time: float = 0.0
 
 
 func _ready() -> void:
 	_init_materials()
 	_build_monitor_geometry()
+
+
+func _process(delta: float) -> void:
+	if (_dealer_cut_bar != null and _dealer_cut_bar.visible) or (_player_cut_bar != null and _player_cut_bar.visible):
+		_pulse_time += delta * 5.0
+		if _mat_sudden != null:
+			_mat_sudden.emission_energy_multiplier = 2.6 + sin(_pulse_time) * 1.4
 
 
 func update_charges(owner: GameTypes.TurnOwner, hp: int, max_hp: int, sudden_death: bool) -> void:
