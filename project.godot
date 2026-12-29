@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-BeckettRuntime="*res://addons/beckett/runtime/mcp_runtime.gd"
+BeckettRuntime="res://addons/beckett/runtime/mcp_runtime.gd"
 
 [beckett]
 

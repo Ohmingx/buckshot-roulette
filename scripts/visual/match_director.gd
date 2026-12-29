@@ -12,13 +12,19 @@ extends Node
 @export var items_presenter: TableItemsPresenter
 @export var camera_rig: CameraRig
 @export var retro_shader_rect: ColorRect
+@export var intro_director: IntroDirector
+@export var blood_overlay: BloodSplatterOverlay
 @export var start_round_override: int = 1
+@export var skip_intro: bool = false
+@export var splatter_on_round_ko: bool = false
 
 var _aiming_shotgun: bool = false
 var _busy_sequence: bool = false
 var _dealer_loop_active: bool = false
+var _intro_active: bool = false
 var _active_shell_reveal_id: int = 0
 var _round_transition_id: int = 0
+var _hitstop_serial: int = 0
 var _self_aim_cs: CollisionShape3D
 var _ca_tween: Tween
 
@@ -50,8 +56,12 @@ func _ready() -> void:
 	call_deferred("_begin_match")
 
 
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if controller == null or _busy_sequence:
+	if controller == null or _busy_sequence or _intro_active:
 		return
 	if controller.state.phase != GameTypes.RoundPhase.PLAYER_TURN:
 		return
@@ -96,17 +106,49 @@ func _resolve_dependencies() -> void:
 		camera_rig = get_node_or_null("CameraRig") as CameraRig
 	if retro_shader_rect == null:
 		retro_shader_rect = get_node_or_null("PostProcessLayer/RetroShaderRect") as ColorRect
+	if intro_director == null:
+		intro_director = get_node_or_null("IntroDirector") as IntroDirector
+	if blood_overlay == null:
+		blood_overlay = get_node_or_null("BloodSplatterLayer") as BloodSplatterOverlay
 
 
 func _begin_match() -> void:
 	if controller == null:
 		return
+	Engine.time_scale = 1.0
+	if blood_overlay != null:
+		blood_overlay.reset()
 	await get_tree().process_frame
 	controller.auto_advance = false
+	var should_play_intro: bool = (
+		intro_director != null
+		and not skip_intro
+		and not intro_director.skip_intro
+		and start_round_override <= 1
+	)
+	if should_play_intro:
+		_intro_active = true
+		intro_director.start_intro()
+		return
+
+	var waiver_node: IntroWaiver = get_node_or_null("IntroWaiver") as IntroWaiver
+	if waiver_node != null:
+		waiver_node.hide_immediately()
+	_start_gameplay()
+
+
+func _start_gameplay() -> void:
+	if controller == null:
+		return
 	if start_round_override > 1:
 		controller.start_round(start_round_override)
 	else:
 		controller.start_new_match()
+
+
+func _on_intro_finished() -> void:
+	_intro_active = false
+	_start_gameplay()
 
 
 func _connect_signals() -> void:
@@ -137,18 +179,26 @@ func _connect_signals() -> void:
 		hud.cancel_aim_pressed.connect(_cancel_aim)
 		hud.restart_match_pressed.connect(_on_restart_pressed)
 
+	if intro_director != null:
+		intro_director.intro_finished.connect(_on_intro_finished)
+
 
 func _on_match_started() -> void:
 	_round_transition_id += 1
+	_hitstop_serial += 1
+	Engine.time_scale = 1.0
 	_set_aiming(false)
 	_busy_sequence = false
 	_dealer_loop_active = false
+	if blood_overlay != null:
+		blood_overlay.reset()
 	if hud != null:
 		hud.hide_match_end()
 	if shotgun_rig != null:
 		shotgun_rig.set_sawed(false)
 	if dealer_rig != null:
 		dealer_rig.set_cuffed(false)
+		dealer_rig.reset_blood_spray()
 
 
 func _on_round_started(round_number: int, _max_hp: int, items_per_load: int, has_sudden_death: bool) -> void:
@@ -296,6 +346,8 @@ func _on_match_ended(result: int) -> void:
 
 
 func _on_hovered_changed(target_kind: String, payload: int) -> void:
+	if _intro_active:
+		return
 	var can_player_act: bool = (
 		controller != null
 		and controller.state.phase == GameTypes.RoundPhase.PLAYER_TURN
@@ -328,7 +380,7 @@ func _on_hovered_changed(target_kind: String, payload: int) -> void:
 
 
 func _on_clicked_target(target_kind: String, payload: int) -> void:
-	if controller == null or _busy_sequence:
+	if controller == null or _busy_sequence or _intro_active:
 		return
 	if controller.state.phase != GameTypes.RoundPhase.PLAYER_TURN:
 		return
@@ -465,12 +517,57 @@ func _on_shotgun_fired_impact(_shooter: int, target: int, shell_type: int) -> vo
 
 	if is_live:
 		_pulse_chromatic_aberration()
-		if camera_rig != null:
-			camera_rig.punch_shake(0.11 if target == int(GameTypes.ShootTarget.PLAYER) else 0.065)
-		if target == int(GameTypes.ShootTarget.PLAYER) and hud != null:
-			hud.pulse_blackout(0.24)
-		elif target == int(GameTypes.ShootTarget.DEALER) and dealer_rig != null:
-			dealer_rig.animate_hit_recoil()
+		var is_player_fatal: bool = (
+			target == int(GameTypes.ShootTarget.PLAYER)
+			and controller != null
+			and controller.state.player_hp <= 0
+		)
+		var is_dealer_ko: bool = (
+			target == int(GameTypes.ShootTarget.DEALER)
+			and controller != null
+			and controller.state.dealer_hp <= 0
+		)
+		var is_match_ending_dealer: bool = is_dealer_ko and controller.state.round_number >= GameTypes.TOTAL_ROUNDS
+		var trigger_dealer_splatter: bool = is_match_ending_dealer or (is_dealer_ko and splatter_on_round_ko)
+
+		if is_player_fatal:
+			if blood_overlay != null:
+				blood_overlay.play_heavy_squirt()
+			if audio != null:
+				audio.play_blood_splatter()
+			_trigger_brief_hitstop(0.07)
+			if camera_rig != null:
+				camera_rig.punch_shake(0.16)
+		elif trigger_dealer_splatter:
+			if dealer_rig != null:
+				dealer_rig.play_blood_spray()
+			if blood_overlay != null:
+				blood_overlay.play_light_splatter(not is_match_ending_dealer)
+			if audio != null:
+				audio.play_blood_splatter()
+			if camera_rig != null:
+				camera_rig.punch_shake(0.085)
+			if dealer_rig != null:
+				dealer_rig.animate_hit_recoil()
+		else:
+			if camera_rig != null:
+				camera_rig.punch_shake(0.11 if target == int(GameTypes.ShootTarget.PLAYER) else 0.065)
+			if target == int(GameTypes.ShootTarget.PLAYER) and hud != null:
+				hud.pulse_blackout(0.24)
+			elif target == int(GameTypes.ShootTarget.DEALER) and dealer_rig != null:
+				dealer_rig.animate_hit_recoil()
+
+
+func _trigger_brief_hitstop(duration_sec: float) -> void:
+	if not is_inside_tree():
+		return
+	_hitstop_serial += 1
+	var my_serial: int = _hitstop_serial
+	Engine.time_scale = 0.08
+	get_tree().create_timer(duration_sec, true, false, true).timeout.connect(func() -> void:
+		if _hitstop_serial == my_serial:
+			Engine.time_scale = 1.0
+	)
 
 
 func _pulse_chromatic_aberration() -> void:

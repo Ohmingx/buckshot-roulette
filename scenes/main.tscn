@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://bx1q7384ks6oj" path="res://scripts/visual/charge_monitor.gd" id="8_a8y0u"]
 [ext_resource type="Script" uid="uid://biretckknvwyp" path="res://scripts/visual/hud_overlay.gd" id="9_jkv2x"]
 [ext_resource type="Script" uid="uid://ds5rakloivp2e" path="res://scripts/visual/table_items_presenter.gd" id="10_choun"]
+[ext_resource type="Script" path="res://scripts/visual/intro_waiver.gd" id="11_waivr"]
+[ext_resource type="Script" path="res://scripts/visual/intro_director.gd" id="12_intro"]
+[ext_resource type="Script" path="res://scripts/visual/blood_splatter_overlay.gd" id="13_blood"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -362,6 +365,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="BloodSplatterLayer" type="CanvasLayer" parent="."]
+layer = 15
+script = ExtResource("13_blood")
+
 [node name="AudioDirector" type="Node" parent="." unique_id=1810876491]
 script = ExtResource("6_eb6dy")
 
@@ -377,3 +384,9 @@ script = ExtResource("9_jkv2x")
 
 [node name="TableItemsPresenter" type="Node3D" parent="." unique_id=634807200]
 script = ExtResource("10_choun")
+
+[node name="IntroWaiver" type="Node3D" parent="."]
+script = ExtResource("11_waivr")
+
+[node name="IntroDirector" type="Node" parent="."]
+script = ExtResource("12_intro")

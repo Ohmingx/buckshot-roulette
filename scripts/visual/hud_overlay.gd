@@ -48,6 +48,20 @@ func show_toast(message: String, duration: float = 2.0) -> void:
 		)
 
 
+func set_gameplay_hud_visible(visible_state: bool) -> void:
+	if _status_label != null:
+		_status_label.visible = visible_state
+	if _hint_bg != null:
+		_hint_bg.visible = visible_state
+	if _hint_label != null:
+		_hint_label.visible = visible_state
+	if not visible_state:
+		if _toast_label != null:
+			_toast_label.visible = false
+		if _aim_bar != null:
+			_aim_bar.visible = false
+
+
 func set_hint(text: String) -> void:
 	if _hint_label != null:
 		_hint_label.text = text

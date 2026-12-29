@@ -57,6 +57,44 @@ func update_charges(owner: GameTypes.TurnOwner, hp: int, max_hp: int, sudden_dea
 		_dealer_cut_bar.visible = sudden_death
 
 
+func set_all_dark(preview_pips: int = 2) -> void:
+	var active_count: int = clampi(preview_pips, 1, MAX_PIPS)
+	var start_x: float = PIPS_CENTER_X - float(active_count - 1) * PIP_SPACING * 0.5
+	for i in _dealer_pips.size():
+		var d_pip: MeshInstance3D = _dealer_pips[i]
+		d_pip.visible = i < active_count
+		if d_pip.visible:
+			d_pip.position.x = start_x + float(i) * PIP_SPACING
+			d_pip.set_surface_override_material(0, _mat_unlit_dealer)
+	for i in _player_pips.size():
+		var p_pip: MeshInstance3D = _player_pips[i]
+		p_pip.visible = i < active_count
+		if p_pip.visible:
+			p_pip.position.x = start_x + float(i) * PIP_SPACING
+			p_pip.set_surface_override_material(0, _mat_unlit_player)
+	if _dealer_cut_bar != null:
+		_dealer_cut_bar.visible = false
+	if _player_cut_bar != null:
+		_player_cut_bar.visible = false
+
+
+func set_single_pip_lit(is_player: bool, pip_idx: int, lit: bool, max_hp: int = 2) -> void:
+	var pips: Array[MeshInstance3D] = _player_pips if is_player else _dealer_pips
+	if pip_idx < 0 or pip_idx >= pips.size():
+		return
+	var active_count: int = clampi(max_hp, 1, MAX_PIPS)
+	var start_x: float = PIPS_CENTER_X - float(active_count - 1) * PIP_SPACING * 0.5
+	var pip: MeshInstance3D = pips[pip_idx]
+	pip.visible = pip_idx < active_count
+	pip.position.x = start_x + float(pip_idx) * PIP_SPACING
+	var target_mat: StandardMaterial3D = (
+		(_mat_lit_player if is_player else _mat_lit_dealer)
+		if lit else
+		(_mat_unlit_player if is_player else _mat_unlit_dealer)
+	)
+	pip.set_surface_override_material(0, target_mat)
+
+
 func _init_materials() -> void:
 	_mat_lit_player = StandardMaterial3D.new()
 	_mat_lit_player.albedo_color = Color(0.45, 1.0, 0.42)

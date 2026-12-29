@@ -9,6 +9,7 @@ var _base_fov: float = 54.0
 var _elapsed: float = 0.0
 var _shake_offset: Vector3 = Vector3.ZERO
 var _shake_strength: float = 0.0
+var _intro_override: bool = false
 
 
 func _ready() -> void:
@@ -19,9 +20,20 @@ func _ready() -> void:
 		_base_fov = camera.fov
 
 
+func set_intro_override(enabled: bool) -> void:
+	_intro_override = enabled
+
+
+func restore_rest_transform(world_xf: Transform3D, fov_deg: float) -> void:
+	if camera == null:
+		return
+	camera.global_transform = world_xf
+	camera.fov = fov_deg
+
+
 func _process(delta: float) -> void:
 	_elapsed += delta
-	if camera == null:
+	if camera == null or _intro_override:
 		return
 
 	var idle_y: float = sin(_elapsed * 1.1) * 0.004
