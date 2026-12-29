@@ -1,0 +1,150 @@
+{
+ "name": "Crunch PSX Decals Free",
+ "alpha": "1-bit",
+ "decals": [
+  {
+   "name": "plaster_brick_large",
+   "category": "cracks",
+   "size": [
+    128,
+    128
+   ],
+   "file": "decals/cracks/plaster_brick_large.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "wall",
+   "colors": 14
+  },
+  {
+   "name": "crack_impact",
+   "category": "cracks",
+   "size": [
+    128,
+    128
+   ],
+   "file": "decals/cracks/crack_impact.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "any",
+   "colors": 10
+  },
+  {
+   "name": "leak_pipe",
+   "category": "water",
+   "size": [
+    32,
+    128
+   ],
+   "file": "decals/water/leak_pipe.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [
+    "top"
+   ],
+   "surface": "wall",
+   "colors": 4
+  },
+  {
+   "name": "ivy_hang",
+   "category": "growth",
+   "size": [
+    64,
+    128
+   ],
+   "file": "decals/growth/ivy_hang.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [
+    "top"
+   ],
+   "surface": "wall",
+   "colors": 9
+  },
+  {
+   "name": "rust_plate",
+   "category": "rust",
+   "size": [
+    64,
+    128
+   ],
+   "file": "decals/rust/rust_plate.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "wall",
+   "colors": 9
+  },
+  {
+   "name": "oil_spill",
+   "category": "dirt",
+   "size": [
+    128,
+    128
+   ],
+   "file": "decals/dirt/oil_spill.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "floor",
+   "colors": 6
+  },
+  {
+   "name": "bullet_plaster_group",
+   "category": "damage",
+   "size": [
+    128,
+    64
+   ],
+   "file": "decals/damage/bullet_plaster_group.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "wall",
+   "colors": 9
+  },
+  {
+   "name": "blood_splat",
+   "category": "blood",
+   "size": [
+    128,
+    128
+   ],
+   "file": "decals/blood/blood_splat.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "any",
+   "colors": 5
+  },
+  {
+   "name": "handprint",
+   "category": "blood",
+   "size": [
+    64,
+    64
+   ],
+   "file": "decals/blood/handprint.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "wall",
+   "colors": 4
+  },
+  {
+   "name": "road_arrow_straight",
+   "category": "street",
+   "size": [
+    64,
+    128
+   ],
+   "file": "decals/street/road_arrow_straight.png",
+   "tile_x": false,
+   "tile_y": false,
+   "touches": [],
+   "surface": "floor",
+   "colors": 4
+  }
+ ]
+}

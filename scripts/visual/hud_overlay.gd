@@ -10,11 +10,13 @@ signal restart_match_pressed()
 var _root: Control
 var _status_label: Label
 var _toast_label: Label
+var _hint_bg: ColorRect
 var _hint_label: Label
 var _aim_bar: HBoxContainer
 var _end_panel: PanelContainer
 var _end_title: Label
 var _fade_rect: ColorRect
+var _fade_tween: Tween
 var _toast_serial: int = 0
 
 
@@ -71,10 +73,12 @@ func hide_match_end() -> void:
 func pulse_blackout(hold_seconds: float = 0.28) -> void:
 	if _fade_rect == null:
 		return
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
 	_fade_rect.color.a = 0.92
-	var tw: Tween = create_tween()
-	tw.tween_interval(hold_seconds)
-	tw.tween_property(_fade_rect, "color:a", 0.0, 0.35).set_trans(Tween.TRANS_QUAD)
+	_fade_tween = create_tween()
+	_fade_tween.tween_interval(hold_seconds)
+	_fade_tween.tween_property(_fade_rect, "color:a", 0.0, 0.35).set_trans(Tween.TRANS_QUAD)
 
 
 func _build_ui() -> void:
@@ -106,14 +110,23 @@ func _build_ui() -> void:
 	_toast_label.visible = false
 	_root.add_child(_toast_label)
 
+	_hint_bg = ColorRect.new()
+	_hint_bg.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_hint_bg.offset_top = -42
+	_hint_bg.offset_bottom = -6
+	_hint_bg.color = Color(0.015, 0.02, 0.018, 0.72)
+	_hint_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_hint_bg)
+
 	_hint_label = Label.new()
 	_hint_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_hint_label.offset_top = -46
-	_hint_label.offset_bottom = -14
+	_hint_label.offset_top = -39
+	_hint_label.offset_bottom = -9
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint_label.add_theme_font_size_override("font_size", 16)
-	_hint_label.add_theme_color_override("font_color", Color(0.85, 0.86, 0.68))
-	_hint_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.95))
+	_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hint_label.add_theme_font_size_override("font_size", 15)
+	_hint_label.add_theme_color_override("font_color", Color(0.95, 0.92, 0.72))
+	_hint_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.98))
 	_hint_label.add_theme_constant_override("outline_size", 4)
 	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_hint_label)
@@ -122,8 +135,8 @@ func _build_ui() -> void:
 	_aim_bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_aim_bar.offset_left = -190
 	_aim_bar.offset_right = 190
-	_aim_bar.offset_top = -104
-	_aim_bar.offset_bottom = -60
+	_aim_bar.offset_top = -86
+	_aim_bar.offset_bottom = -48
 	_aim_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	_aim_bar.add_theme_constant_override("separation", 12)
 	_aim_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -131,17 +144,20 @@ func _build_ui() -> void:
 	_root.add_child(_aim_bar)
 
 	var btn_dealer: Button = Button.new()
-	btn_dealer.text = "Shoot Dealer"
+	btn_dealer.text = "Shoot Dealer [2/D]"
+	btn_dealer.focus_mode = Control.FOCUS_NONE
 	btn_dealer.pressed.connect(func() -> void: shoot_dealer_pressed.emit())
 	_aim_bar.add_child(btn_dealer)
 
 	var btn_self: Button = Button.new()
-	btn_self.text = "Shoot Self"
+	btn_self.text = "Shoot Self [1/S]"
+	btn_self.focus_mode = Control.FOCUS_NONE
 	btn_self.pressed.connect(func() -> void: shoot_self_pressed.emit())
 	_aim_bar.add_child(btn_self)
 
 	var btn_cancel: Button = Button.new()
-	btn_cancel.text = "Cancel"
+	btn_cancel.text = "Cancel [Esc]"
+	btn_cancel.focus_mode = Control.FOCUS_NONE
 	btn_cancel.pressed.connect(func() -> void: cancel_aim_pressed.emit())
 	_aim_bar.add_child(btn_cancel)
 
@@ -167,6 +183,7 @@ func _build_ui() -> void:
 
 	var btn_restart: Button = Button.new()
 	btn_restart.text = "Play Again"
+	btn_restart.focus_mode = Control.FOCUS_NONE
 	btn_restart.pressed.connect(func() -> void: restart_match_pressed.emit())
 	vbox.add_child(btn_restart)
 

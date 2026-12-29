@@ -102,6 +102,13 @@ func _build_slot_grids() -> void:
 	var shape: BoxShape3D = BoxShape3D.new()
 	shape.size = Vector3(0.11, 0.14, 0.11)
 
+	var pad_mesh: BoxMesh = BoxMesh.new()
+	pad_mesh.size = Vector3(0.115, 0.002, 0.115)
+	var pad_mat: StandardMaterial3D = StandardMaterial3D.new()
+	pad_mat.albedo_color = Color(0.08, 0.09, 0.07)
+	pad_mat.roughness = 0.98
+	pad_mat.metallic_specular = 0.02
+
 	for i in GameTypes.MAX_ITEMS_PER_SIDE:
 		var col: int = i % 4
 		var row: int = i / 4
@@ -113,6 +120,11 @@ func _build_slot_grids() -> void:
 		p_slot.name = "PlayerItemSlot_%d" % i
 		p_slot.position = Vector3(x, TABLE_SURFACE_Y, p_z)
 		add_child(p_slot)
+
+		var p_mark: MeshInstance3D = MeshInstance3D.new()
+		p_mark.mesh = pad_mesh
+		p_mark.set_surface_override_material(0, pad_mat)
+		p_slot.add_child(p_mark)
 
 		var body: StaticBody3D = StaticBody3D.new()
 		body.set_meta("interact_kind", "item_slot")
@@ -130,6 +142,12 @@ func _build_slot_grids() -> void:
 		d_slot.name = "DealerItemSlot_%d" % i
 		d_slot.position = Vector3(x, TABLE_SURFACE_Y, d_z)
 		add_child(d_slot)
+
+		var d_mark: MeshInstance3D = MeshInstance3D.new()
+		d_mark.mesh = pad_mesh
+		d_mark.set_surface_override_material(0, pad_mat)
+		d_slot.add_child(d_mark)
+
 		_dealer_slots.append(d_slot)
 		_dealer_props.append(null)
 

@@ -5,7 +5,7 @@ extends Node3D
 @export var camera: Camera3D
 
 var _base_cam_pos: Vector3 = Vector3.ZERO
-var _base_fov: float = 58.0
+var _base_fov: float = 54.0
 var _elapsed: float = 0.0
 var _shake_offset: Vector3 = Vector3.ZERO
 var _shake_strength: float = 0.0
@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 func tilt_for_aim(aiming: bool) -> void:
 	if camera == null:
 		return
-	var target_fov: float = 53.5 if aiming else _base_fov
+	var target_fov: float = _base_fov - 4.0 if aiming else _base_fov
 	var tw: Tween = create_tween()
 	tw.tween_property(camera, "fov", target_fov, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 

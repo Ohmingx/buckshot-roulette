@@ -1,0 +1,30 @@
+PSX HORROR PROPS - FREE SAMPLE -> FULL PACK
+Luna Tile Works
+
+WHAT YOU HAVE HERE
+5 of 20 props, each in GLB, FBX and OBJ+MTL:
+- Waiting-room chair (chair_waiting)
+- Hanging industrial cage lamp (lamp_cage)
+- CRT television (crt_tv)
+- IV stand with bag (iv_stand)
+- Ribbed oil drum with lid (oil_drum)
+Meters, Y-up, 50-800 tris, nearest-filtered 64-128 px textures.
+
+WHAT PSX Horror Props ADDS
+The other 15 props:
+- Heavy door, slat crate, EXIT and KEEP OUT signs
+- Broken fluorescent, trash bin, wall vent, fuse box
+- Gurney, stopped wall clock, fire extinguisher
+- Caution cone, mop and bucket, metal cabinet
+- Tripod floodlight
+Also: a Godot 4.7.2 preview scene and the Blender 4.2 scripts
+that generated the meshes. You do not need Godot or Blender
+just to use the models.
+
+PRICE
+PSX Horror Props: US$2.99 (list price). Check the page for any current bundle or offer.
+https://cluna95.itch.io/psx-horror-props
+
+MORE FROM LUNA TILE WORKS
+All PSX packs and free samples: https://cluna95.itch.io
+Follow Luna Tile Works for new PSX packs.

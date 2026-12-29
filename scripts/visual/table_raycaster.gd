@@ -36,11 +36,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			var hit: Dictionary = _cast_at_position(mb.position)
+			var vp: Viewport = get_viewport()
+			var screen_pos: Vector2 = vp.get_mouse_position() if vp != null else mb.position
+			var hit: Dictionary = _cast_at_position(screen_pos)
+			if hit.is_empty():
+				hit = _cast_at_position(mb.position)
 			var kind: String = str(hit.get("kind", ""))
 			if not kind.is_empty():
 				clicked_target.emit(kind, int(hit.get("payload", -1)))
-				get_viewport().set_input_as_handled()
+				if vp != null:
+					vp.set_input_as_handled()
 
 
 func _cast_from_mouse() -> Dictionary:

@@ -11,21 +11,68 @@ extends Node
 @export var audio: AudioDirector
 @export var items_presenter: TableItemsPresenter
 @export var camera_rig: CameraRig
+@export var retro_shader_rect: ColorRect
 @export var start_round_override: int = 1
 
 var _aiming_shotgun: bool = false
 var _busy_sequence: bool = false
 var _dealer_loop_active: bool = false
 var _active_shell_reveal_id: int = 0
+var _round_transition_id: int = 0
+var _self_aim_cs: CollisionShape3D
+var _ca_tween: Tween
+
+
+func get_debug_state_line() -> String:
+	if controller == null:
+		return "controller=null"
+	var s: GameState = controller.state
+	var shells_left: int = s.chamber_live_remaining + s.chamber_blank_remaining
+	return "round=%d phase=%d turn=%d dealer_hp=%d player_hp=%d shells=%d busy=%s" % [
+		s.round_number,
+		int(s.phase),
+		int(s.current_turn),
+		s.dealer_hp,
+		s.player_hp,
+		shells_left,
+		str(_busy_sequence),
+	]
 
 
 func _ready() -> void:
 	_resolve_dependencies()
-	var self_cs: CollisionShape3D = get_node_or_null("RoomGeometry/Table/SelfAimZone/CollisionShape3D") as CollisionShape3D
-	if self_cs != null and self_cs.shape is BoxShape3D:
-		(self_cs.shape as BoxShape3D).size = Vector3(0.8, 0.14, 0.32)
+	_self_aim_cs = get_node_or_null("RoomGeometry/Table/SelfAimZone/CollisionShape3D") as CollisionShape3D
+	if _self_aim_cs != null and _self_aim_cs.shape is BoxShape3D:
+		_self_aim_cs.position = Vector3(0.0, 0.80, 0.18)
+		(_self_aim_cs.shape as BoxShape3D).size = Vector3(1.10, 0.16, 0.22)
+		_self_aim_cs.disabled = true
 	_connect_signals()
 	call_deferred("_begin_match")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if controller == null or _busy_sequence:
+		return
+	if controller.state.phase != GameTypes.RoundPhase.PLAYER_TURN:
+		return
+
+	if event is InputEventKey:
+		var ke: InputEventKey = event as InputEventKey
+		if ke.pressed and not ke.echo:
+			if ke.keycode == KEY_1 or ke.keycode == KEY_S:
+				get_viewport().set_input_as_handled()
+				_try_player_shoot(GameTypes.ShootTarget.PLAYER)
+			elif ke.keycode == KEY_2 or ke.keycode == KEY_D:
+				get_viewport().set_input_as_handled()
+				_try_player_shoot(GameTypes.ShootTarget.DEALER)
+			elif ke.keycode == KEY_ESCAPE and _aiming_shotgun:
+				get_viewport().set_input_as_handled()
+				_cancel_aim()
+	elif event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and _aiming_shotgun:
+			get_viewport().set_input_as_handled()
+			_cancel_aim()
 
 
 func _resolve_dependencies() -> void:
@@ -47,6 +94,8 @@ func _resolve_dependencies() -> void:
 		items_presenter = get_node_or_null("TableItemsPresenter") as TableItemsPresenter
 	if camera_rig == null:
 		camera_rig = get_node_or_null("CameraRig") as CameraRig
+	if retro_shader_rect == null:
+		retro_shader_rect = get_node_or_null("PostProcessLayer/RetroShaderRect") as ColorRect
 
 
 func _begin_match() -> void:
@@ -90,12 +139,12 @@ func _connect_signals() -> void:
 
 
 func _on_match_started() -> void:
-	_aiming_shotgun = false
+	_round_transition_id += 1
+	_set_aiming(false)
 	_busy_sequence = false
 	_dealer_loop_active = false
 	if hud != null:
 		hud.hide_match_end()
-		hud.set_aim_prompt_visible(false)
 	if shotgun_rig != null:
 		shotgun_rig.set_sawed(false)
 	if dealer_rig != null:
@@ -103,20 +152,17 @@ func _on_match_started() -> void:
 
 
 func _on_round_started(round_number: int, _max_hp: int, items_per_load: int, has_sudden_death: bool) -> void:
-	_aiming_shotgun = false
-	if camera_rig != null:
-		camera_rig.tilt_for_aim(false)
+	_set_aiming(false)
 	if items_presenter != null and controller != null:
 		items_presenter.sync_items(controller.state.player_items, controller.state.dealer_items)
 	if hud != null:
-		hud.set_aim_prompt_visible(false)
 		var subtitle: String = "FINAL ROUND" if has_sudden_death else ("ITEMS UNLOCKED" if items_per_load > 0 else "DOUBLE OR NOTHING")
 		hud.show_toast("ROUND %d — %s" % [round_number, subtitle], 1.6)
 	_refresh_status()
 
 
 func _on_shells_loaded(live_count: int, blank_count: int, _load_index: int) -> void:
-	_aiming_shotgun = false
+	_set_aiming(false)
 	if shotgun_rig != null:
 		shotgun_rig.set_sawed(false)
 	if items_presenter != null:
@@ -137,9 +183,13 @@ func _on_items_distributed(_player_new: Array[int], _dealer_new: Array[int]) -> 
 
 
 func _schedule_shell_reveal_finish() -> void:
+	if not is_inside_tree():
+		return
 	_active_shell_reveal_id += 1
 	var my_id: int = _active_shell_reveal_id
 	await get_tree().create_timer(1.8).timeout
+	if not is_inside_tree():
+		return
 	if my_id == _active_shell_reveal_id and controller != null:
 		if items_presenter != null:
 			items_presenter.hide_shell_reveal_tray()
@@ -147,12 +197,11 @@ func _schedule_shell_reveal_finish() -> void:
 
 
 func _on_turn_changed(current_turn: int) -> void:
-	_aiming_shotgun = false
+	_set_aiming(false)
 	_refresh_status()
 	if hud != null:
-		hud.set_aim_prompt_visible(false)
 		if current_turn == int(GameTypes.TurnOwner.PLAYER):
-			hud.set_hint("Your turn — Click Shotgun to aim")
+			hud.set_hint("Your turn — Click Shotgun to aim  |  [1/S] Self  [2/D] Dealer")
 		else:
 			hud.set_hint("Dealer's turn...")
 	if current_turn == int(GameTypes.TurnOwner.DEALER) and not _dealer_loop_active:
@@ -219,24 +268,29 @@ func _on_sudden_death_triggered(owner_id: int) -> void:
 
 
 func _on_round_ended(round_number: int, winner: int) -> void:
-	if controller == null:
+	if controller == null or not is_inside_tree():
 		return
 	if controller.state.phase == GameTypes.RoundPhase.ROUND_OVER:
+		_round_transition_id += 1
+		var my_transition: int = _round_transition_id
 		var who: String = "YOU" if winner == int(GameTypes.TurnOwner.PLAYER) else "DEALER"
 		if hud != null:
 			hud.show_toast("ROUND %d WON BY %s" % [round_number, who], 1.8)
 		await get_tree().create_timer(1.5).timeout
+		if not is_inside_tree() or my_transition != _round_transition_id:
+			return
 		if hud != null:
 			hud.pulse_blackout(0.35)
 		await get_tree().create_timer(0.3).timeout
+		if not is_inside_tree() or my_transition != _round_transition_id:
+			return
 		if controller != null and controller.state.phase == GameTypes.RoundPhase.ROUND_OVER:
 			controller.advance_to_next_round()
 
 
 func _on_match_ended(result: int) -> void:
-	_aiming_shotgun = false
+	_set_aiming(false)
 	if hud != null:
-		hud.set_aim_prompt_visible(false)
 		hud.set_hint("")
 		hud.show_match_end(result == int(GameTypes.MatchResult.PLAYER_WIN))
 
@@ -258,19 +312,19 @@ func _on_hovered_changed(target_kind: String, payload: int) -> void:
 	if hud != null and can_player_act:
 		if _aiming_shotgun:
 			if target_kind == "dealer":
-				hud.set_hint("Click to Shoot Dealer")
+				hud.set_hint("Click to Shoot Dealer  [2/D]")
 			elif target_kind == "self_zone":
-				hud.set_hint("Click to Shoot Self (Blank = Extra Turn)")
+				hud.set_hint("Click to Shoot Self (Blank = Extra Turn)  [1/S]")
 			else:
-				hud.set_hint("Choose Target: Dealer or Self")
+				hud.set_hint("Choose Target: Click Dealer [2/D] or Self [1/S]")
 		else:
 			if target_kind == "shotgun":
-				hud.set_hint("Click Shotgun to Aim")
+				hud.set_hint("Click Shotgun to Aim  |  [1/S] Self  [2/D] Dealer")
 			elif target_kind == "item_slot" and payload >= 0 and payload < controller.state.player_items.size():
 				var it: GameTypes.ItemType = controller.state.player_items[payload]
 				hud.set_hint("%s — %s" % [GameTypes.item_display_name(it), GameTypes.item_description(it)])
 			else:
-				hud.set_hint("Your turn — Click Shotgun or an Item")
+				hud.set_hint("Your turn — Click Shotgun / Item  |  [1/S] Self  [2/D] Dealer")
 
 
 func _on_clicked_target(target_kind: String, payload: int) -> void:
@@ -280,14 +334,9 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 		return
 
 	if target_kind == "shotgun" and not _aiming_shotgun:
-		_aiming_shotgun = true
-		if camera_rig != null:
-			camera_rig.tilt_for_aim(true)
-		if shotgun_rig != null:
-			shotgun_rig.set_highlighted(true)
+		_set_aiming(true)
 		if hud != null:
-			hud.set_aim_prompt_visible(true)
-			hud.set_hint("Choose Target: Click Dealer or Self")
+			hud.set_hint("Choose Target: Click Dealer [2/D] or Self [1/S]")
 		return
 
 	if _aiming_shotgun:
@@ -302,20 +351,27 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 
 
 func _cancel_aim() -> void:
-	_aiming_shotgun = false
+	_set_aiming(false)
+	if hud != null:
+		hud.set_hint("Your turn — Click Shotgun to aim  |  [1/S] Self  [2/D] Dealer")
+
+
+func _set_aiming(enabled: bool) -> void:
+	_aiming_shotgun = enabled
+	if _self_aim_cs != null:
+		_self_aim_cs.disabled = not enabled
 	if camera_rig != null:
-		camera_rig.tilt_for_aim(false)
+		camera_rig.tilt_for_aim(enabled)
 	if shotgun_rig != null:
-		shotgun_rig.set_highlighted(false)
-	if dealer_rig != null:
+		shotgun_rig.set_highlighted(enabled)
+	if not enabled and dealer_rig != null:
 		dealer_rig.set_highlighted(false)
 	if hud != null:
-		hud.set_aim_prompt_visible(false)
-		hud.set_hint("Your turn — Click Shotgun to aim")
+		hud.set_aim_prompt_visible(enabled)
 
 
 func _try_player_use_item(slot_index: int) -> void:
-	if controller == null or _busy_sequence:
+	if controller == null or _busy_sequence or not is_inside_tree():
 		return
 	if controller.state.phase != GameTypes.RoundPhase.PLAYER_TURN:
 		return
@@ -324,7 +380,7 @@ func _try_player_use_item(slot_index: int) -> void:
 	if bool(res.get("ok", false)) and int(res.get("item", -1)) == int(GameTypes.ItemType.BEER):
 		if shotgun_rig != null:
 			await shotgun_rig.animate_beer_eject(int(res.get("ejected_shell", 0)) as GameTypes.ShellType)
-		if bool(res.get("chamber_empty", false)):
+		if is_inside_tree() and bool(res.get("chamber_empty", false)):
 			controller.complete_pending_action()
 	_busy_sequence = false
 
@@ -334,21 +390,19 @@ func _try_player_shoot(target: GameTypes.ShootTarget) -> void:
 		return
 	if controller.state.phase != GameTypes.RoundPhase.PLAYER_TURN:
 		return
-	_aiming_shotgun = false
-	if hud != null:
-		hud.set_aim_prompt_visible(false)
+	_set_aiming(false)
 	await _execute_shot_sequence(GameTypes.TurnOwner.PLAYER, target)
 
 
 func _run_dealer_turn_loop() -> void:
-	if _dealer_loop_active or controller == null:
+	if _dealer_loop_active or controller == null or not is_inside_tree():
 		return
 	_dealer_loop_active = true
-	while controller != null and controller.state.phase == GameTypes.RoundPhase.DEALER_TURN:
+	while is_inside_tree() and controller != null and controller.state.phase == GameTypes.RoundPhase.DEALER_TURN:
 		if dealer_rig != null:
 			dealer_rig.animate_think_tilt()
 		await get_tree().create_timer(0.65).timeout
-		if controller == null or controller.state.phase != GameTypes.RoundPhase.DEALER_TURN:
+		if not is_inside_tree() or controller == null or controller.state.phase != GameTypes.RoundPhase.DEALER_TURN:
 			break
 
 		var decision: Dictionary = DealerAI.choose_action(controller.state)
@@ -356,16 +410,23 @@ func _run_dealer_turn_loop() -> void:
 		if action == "use_item":
 			var slot: int = int(decision.get("slot_index", -1))
 			var res: Dictionary = controller.use_item(GameTypes.TurnOwner.DEALER, slot)
-			if bool(res.get("ok", false)) and int(res.get("item", -1)) == int(GameTypes.ItemType.BEER):
+			if not bool(res.get("ok", false)):
+				await _execute_shot_sequence(GameTypes.TurnOwner.DEALER, GameTypes.ShootTarget.PLAYER)
+				continue
+			if int(res.get("item", -1)) == int(GameTypes.ItemType.BEER):
 				if shotgun_rig != null:
 					await shotgun_rig.animate_beer_eject(int(res.get("ejected_shell", 0)) as GameTypes.ShellType)
-				if bool(res.get("chamber_empty", false)):
+				if is_inside_tree() and bool(res.get("chamber_empty", false)):
 					controller.complete_pending_action()
-			await get_tree().create_timer(0.45).timeout
+					break
+			if is_inside_tree() and controller.state.phase == GameTypes.RoundPhase.DEALER_TURN:
+				await get_tree().create_timer(0.45).timeout
 		else:
 			var target: GameTypes.ShootTarget = int(decision.get("target", int(GameTypes.ShootTarget.PLAYER))) as GameTypes.ShootTarget
 			await _execute_shot_sequence(GameTypes.TurnOwner.DEALER, target)
 	_dealer_loop_active = false
+	if is_inside_tree() and controller != null and controller.state.phase == GameTypes.RoundPhase.DEALER_TURN:
+		call_deferred("_run_dealer_turn_loop")
 
 
 func _execute_shot_sequence(shooter: GameTypes.TurnOwner, target: GameTypes.ShootTarget) -> void:
@@ -403,12 +464,29 @@ func _on_shotgun_fired_impact(_shooter: int, target: int, shell_type: int) -> vo
 		audio.play_shell_eject()
 
 	if is_live:
+		_pulse_chromatic_aberration()
 		if camera_rig != null:
 			camera_rig.punch_shake(0.11 if target == int(GameTypes.ShootTarget.PLAYER) else 0.065)
 		if target == int(GameTypes.ShootTarget.PLAYER) and hud != null:
 			hud.pulse_blackout(0.24)
 		elif target == int(GameTypes.ShootTarget.DEALER) and dealer_rig != null:
 			dealer_rig.animate_hit_recoil()
+
+
+func _pulse_chromatic_aberration() -> void:
+	if retro_shader_rect == null or not (retro_shader_rect.material is ShaderMaterial):
+		return
+	var sm: ShaderMaterial = retro_shader_rect.material as ShaderMaterial
+	if _ca_tween != null and _ca_tween.is_valid():
+		_ca_tween.kill()
+	sm.set_shader_parameter("aberration_strength", 0.0095)
+	_ca_tween = create_tween()
+	_ca_tween.tween_method(
+		func(v: float) -> void: sm.set_shader_parameter("aberration_strength", v),
+		0.0095,
+		0.0018,
+		0.24
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _on_restart_pressed() -> void:

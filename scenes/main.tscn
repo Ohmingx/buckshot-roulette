@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cdqilfmdau44n" path="res://scripts/core/game_controller.gd" id="1_ctrl"]
 [ext_resource type="Shader" uid="uid://qjrl6fifem1k" path="res://shaders/retro_horror.gdshader" id="2_shader"]
 [ext_resource type="Script" uid="uid://cl7mmtc34qf1f" path="res://scripts/visual/shotgun_rig.gd" id="3_choun"]
+[ext_resource type="Script" uid="uid://b47i3lw0k3j4p" path="res://scripts/visual/room_props_presenter.gd" id="3_eb6dy"]
 [ext_resource type="Script" uid="uid://ck1pprp2ovya3" path="res://scripts/visual/camera_rig.gd" id="3_ya4ey"]
 [ext_resource type="Script" uid="uid://b6s6d5a3ijk20" path="res://scripts/visual/dealer_rig.gd" id="4_ya4ey"]
 [ext_resource type="Script" uid="uid://cvpd8kq5du2ly" path="res://scripts/audio/audio_director.gd" id="6_eb6dy"]
@@ -151,6 +152,7 @@ auto_advance = false
 environment = SubResource("Environment_room")
 
 [node name="RoomGeometry" type="Node3D" parent="." unique_id=2005840698]
+script = ExtResource("3_eb6dy")
 
 [node name="Floor" type="MeshInstance3D" parent="RoomGeometry" unique_id=678450368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -213,7 +215,7 @@ surface_material_override/0 = SubResource("Mat_MetalDark")
 metadata/interact_kind = "self_zone"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomGeometry/Table/SelfAimZone" unique_id=1850439839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.18)
 shape = SubResource("BoxShape3D_jbj1t")
 
 [node name="PlayerChair" type="MeshInstance3D" parent="RoomGeometry" unique_id=2129915849]
@@ -245,29 +247,31 @@ surface_material_override/0 = SubResource("Mat_LampBulb")
 
 [node name="OverheadSpot" type="SpotLight3D" parent="RoomGeometry/OverheadLamp" unique_id=714333446]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.1, 0)
-light_color = Color(0.95, 0.88, 0.68, 1)
-light_energy = 9.0
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 10.5
 shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.5
 spot_range = 6.5
-spot_attenuation = 1.1
-spot_angle = 52.0
+spot_attenuation = 1.45
+spot_angle = 40.0
 
 [node name="DealerRimLight" type="OmniLight3D" parent="RoomGeometry" unique_id=139759960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2.2)
-light_color = Color(0.4, 0.52, 0.36, 1)
-light_energy = 0.75
-omni_range = 4.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.95, -0.68)
+light_color = Color(0.28, 0.56, 0.52, 1)
+light_energy = 1.6
+omni_range = 1.6
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1967967515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 1.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0.92)
 script = ExtResource("3_ya4ey")
 
 [node name="PlayerCamera" type="Camera3D" parent="CameraRig" unique_id=666780965]
-transform = Transform3D(1, 0, 0, 0, 0.96126, 0.27564, 0, -0.27564, 0.96126, 0, 0, 0)
-fov = 58.0
+transform = Transform3D(1, 0, 0, 0, 0.9537161, 0.30070552, 0, -0.30070552, 0.9537161, 0, 0, 0)
+fov = 54.0
 
 [node name="ShotgunAnchor" type="Node3D" parent="." unique_id=998210373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.804, 0.04)
 script = ExtResource("3_choun")
 
 [node name="ShotgunModel" type="Node3D" parent="ShotgunAnchor" unique_id=25718143]
@@ -299,7 +303,7 @@ metadata/interact_kind = "shotgun"
 shape = SubResource("BoxShape3D_muem4")
 
 [node name="DealerAnchor" type="Node3D" parent="." unique_id=1394449224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.84)
 script = ExtResource("4_ya4ey")
 
 [node name="DealerBody" type="Node3D" parent="DealerAnchor" unique_id=714181720]
@@ -343,7 +347,7 @@ surface_material_override/0 = SubResource("Mat_DealerSuit")
 metadata/interact_kind = "dealer"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DealerAnchor/DealerCollider" unique_id=1522308031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 shape = SubResource("BoxShape3D_dp3eg")
 
 [node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=1567508334]
@@ -365,7 +369,7 @@ script = ExtResource("6_eb6dy")
 script = ExtResource("7_trceg")
 
 [node name="ChargeMonitor" type="Node3D" parent="." unique_id=1097800525]
-transform = Transform3D(0.88294756, 0.08152288, -0.46233922, 0, 0.9848077, 0.17364818, 0.46947157, -0.15332223, 0.8695336, 0.76, 0.89, -0.34)
+transform = Transform3D(0.898794, 0.09114248, -0.42879167, 0, 0.97814757, 0.20791169, 0.43837112, -0.18686979, 0.8791532, 0.7, 0.91, -0.34)
 script = ExtResource("8_a8y0u")
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=514477469]

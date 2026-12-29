@@ -1,0 +1,41 @@
+PSX Horror Props - Asset License
+Copyright (c) 2026 Luna Tile Works ("the Creator")
+
+By downloading these files you get a non-exclusive, worldwide, perpetual license
+to use them under these terms.
+
+YOU MAY
+- Use the models, textures and scripts in commercial and non-commercial games,
+  apps, videos, renders, mods and other finished projects, as many times as you
+  want.
+- Modify, recolor, retopologize and edit them.
+- Share the files with collaborators or contractors working on your project,
+  only for their work on that project.
+- Credit is optional. If you want to credit:
+  "Props: PSX Horror Props (Luna Tile Works)".
+
+YOU MAY NOT
+- Redistribute, share, sell or give away the raw assets themselves (models,
+  textures, Blender scripts, Godot preview, or modified versions of those
+  files) as a standalone asset pack, model library, template or marketplace
+  listing.
+- Use the files, or let them be used, in datasets for training or fine-tuning
+  machine learning / AI models.
+
+The included texture maps are a small subset of PSX Tile Works, shipped so the
+models are ready to use. They are not the full PSX Tile Works library and may
+not be redistributed as a texture pack. The full set is sold separately:
+https://cluna95.itch.io/psx-tile-works-vol-1
+
+Baked sign and clock textures use the Farol pixel font. The font file itself
+is not included. The Farol family is sold separately:
+https://cluna95.itch.io/pixel-type-works-farol
+
+Inside a finished project the assets may be included in packed, compiled or
+embedded form, as long as they are not offered as separate reusable assets.
+
+NO WARRANTY
+The files are provided "as is", without warranty of any kind. The Creator is
+not liable for any damage arising from their use.
+
+Contact: via the itch.io page.

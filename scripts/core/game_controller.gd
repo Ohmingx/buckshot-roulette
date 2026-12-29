@@ -289,20 +289,22 @@ func _begin_turn(candidate: GameTypes.TurnOwner) -> void:
 
 func _handle_round_ended(winner: GameTypes.TurnOwner) -> void:
 	state.clear_round_modifiers()
-	round_ended.emit(state.round_number, int(winner))
 
 	if winner == GameTypes.TurnOwner.DEALER:
 		state.phase = GameTypes.RoundPhase.MATCH_OVER
 		state.match_result = GameTypes.MatchResult.PLAYER_LOSS
+		round_ended.emit(state.round_number, int(winner))
 		match_ended.emit(int(state.match_result))
 		return
 
 	if state.round_number >= GameTypes.TOTAL_ROUNDS:
 		state.phase = GameTypes.RoundPhase.MATCH_OVER
 		state.match_result = GameTypes.MatchResult.PLAYER_WIN
+		round_ended.emit(state.round_number, int(winner))
 		match_ended.emit(int(state.match_result))
 		return
 
 	state.phase = GameTypes.RoundPhase.ROUND_OVER
+	round_ended.emit(state.round_number, int(winner))
 	if auto_advance:
 		advance_to_next_round()

@@ -2,7 +2,7 @@
   "mcpServers": {
     "beckett": {
       "type": "http",
-      "url": "http://127.0.0.1:8770/mcp/307593ef91a62c60bd3afa6cb718e4a8"
+      "url": "http://127.0.0.1:8772/mcp/307593ef91a62c60bd3afa6cb718e4a8"
     }
   }
 }

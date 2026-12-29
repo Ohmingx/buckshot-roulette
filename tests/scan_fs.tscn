@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://erd0pabk332a"]
+
+[ext_resource type="Script" path="res://tests/scan_fs.gd" id="1_scan"]
+
+[node name="ScanFS" type="Node" unique_id=2048263845]
+script = ExtResource("1_scan")
