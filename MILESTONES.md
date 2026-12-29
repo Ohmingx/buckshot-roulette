@@ -23,9 +23,9 @@
   - **Files:** `project.godot` (`run/main_scene`), `res://shaders/retro_horror.gdshader`, `res://scenes/main.tscn`
   - **Verification Note:** Verified `res://scenes/main.tscn` via Beckett `play_scene`, `game_logs`, `logs_read`, and `screenshot`; 0 errors, confirmed 480x270 4x4 Bayer olive-amber framing and `mouse_filter = 2` (`MOUSE_FILTER_IGNORE`).
 
-- [ ] **Milestone 4: Raycast Controls, Shotgun/Dealer Tweens, Charge Monitor & Audio Hooks**
-  - **Files:** `res://scripts/audio/audio_director.gd`, `res://assets/audio/.gitkeep`, `res://scripts/visual/table_raycaster.gd`, `res://scripts/visual/shotgun_rig.gd`, `res://scripts/visual/dealer_rig.gd`, `res://scripts/visual/charge_monitor.gd`, `res://scripts/visual/hud_overlay.gd`, `res://scenes/main.tscn`
-  - **Verification Note:** _Pending_
+- [x] **Milestone 4: Raycast Controls, Shotgun/Dealer Tweens, Charge Monitor & Audio Hooks**
+  - **Files:** `res://scripts/audio/audio_director.gd`, `res://assets/audio/.gitkeep`, `res://scripts/visual/table_raycaster.gd`, `res://scripts/visual/shotgun_rig.gd`, `res://scripts/visual/dealer_rig.gd`, `res://scripts/visual/charge_monitor.gd`, `res://scripts/visual/hud_overlay.gd`, `res://scripts/visual/match_director.gd`, `res://scenes/main.tscn`
+  - **Verification Note:** Verified `res://scenes/main.tscn` via Beckett `play_scene`, `game_logs`, `logs_read`, and `screenshot`; 0 errors, confirmed live HUD (`ROUND 1 / 3 | YOUR TURN`, bottom prompt) and glowing 2v2 diegetic ChargeMonitor pips.
 
 - [ ] **Milestone 5: Tabletop Items (Classic 5) & Visual Dealer Turn Loop**
   - **Files:** `res://scripts/visual/item_prop_factory.gd`, `res://scripts/visual/table_items_presenter.gd`, `res://scenes/main.tscn`

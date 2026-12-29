@@ -1,7 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dhfcp020vrm0c"]
 
-[ext_resource type="Script" path="res://scripts/core/game_controller.gd" id="1_ctrl"]
-[ext_resource type="Shader" path="res://shaders/retro_horror.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://dh56o6almb6nq" path="res://scripts/visual/match_director.gd" id="1_85g3d"]
+[ext_resource type="Script" uid="uid://cdqilfmdau44n" path="res://scripts/core/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" uid="uid://qjrl6fifem1k" path="res://shaders/retro_horror.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://cl7mmtc34qf1f" path="res://scripts/visual/shotgun_rig.gd" id="3_choun"]
+[ext_resource type="Script" uid="uid://b6s6d5a3ijk20" path="res://scripts/visual/dealer_rig.gd" id="4_ya4ey"]
+[ext_resource type="Script" uid="uid://cvpd8kq5du2ly" path="res://scripts/audio/audio_director.gd" id="6_eb6dy"]
+[ext_resource type="Script" uid="uid://b4dwk8lufbdnv" path="res://scripts/visual/table_raycaster.gd" id="7_trceg"]
+[ext_resource type="Script" uid="uid://bx1q7384ks6oj" path="res://scripts/visual/charge_monitor.gd" id="8_a8y0u"]
+[ext_resource type="Script" uid="uid://biretckknvwyp" path="res://scripts/visual/hud_overlay.gd" id="9_jkv2x"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -14,44 +21,12 @@ fog_enabled = true
 fog_light_color = Color(0.04, 0.048, 0.032, 1)
 fog_density = 0.07
 
+[sub_resource type="BoxMesh" id="BoxMesh_Floor"]
+size = Vector3(8, 0.2, 8)
+
 [sub_resource type="StandardMaterial3D" id="Mat_ConcreteDark"]
 albedo_color = Color(0.12, 0.13, 0.11, 1)
 roughness = 0.92
-
-[sub_resource type="StandardMaterial3D" id="Mat_TableTop"]
-albedo_color = Color(0.18, 0.14, 0.1, 1)
-roughness = 0.78
-metallic = 0.15
-
-[sub_resource type="StandardMaterial3D" id="Mat_MetalDark"]
-albedo_color = Color(0.15, 0.16, 0.16, 1)
-metallic = 0.65
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="Mat_WoodStock"]
-albedo_color = Color(0.24, 0.15, 0.09, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="Mat_DealerSuit"]
-albedo_color = Color(0.09, 0.09, 0.1, 1)
-roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="Mat_DealerMask"]
-albedo_color = Color(0.74, 0.72, 0.64, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="Mat_BlackVoid"]
-albedo_color = Color(0.02, 0.02, 0.02, 1)
-roughness = 0.95
-
-[sub_resource type="StandardMaterial3D" id="Mat_LampBulb"]
-albedo_color = Color(1.0, 0.92, 0.7, 1)
-emission_enabled = true
-emission = Color(1.0, 0.85, 0.55, 1)
-emission_energy_multiplier = 3.0
-
-[sub_resource type="BoxMesh" id="BoxMesh_Floor"]
-size = Vector3(8, 0.2, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_WallFB"]
 size = Vector3(8, 4, 0.2)
@@ -62,8 +37,20 @@ size = Vector3(0.2, 4, 8)
 [sub_resource type="BoxMesh" id="BoxMesh_TableTop"]
 size = Vector3(2.2, 0.1, 1.35)
 
+[sub_resource type="StandardMaterial3D" id="Mat_TableTop"]
+albedo_color = Color(0.18, 0.14, 0.1, 1)
+metallic = 0.15
+roughness = 0.78
+
 [sub_resource type="BoxMesh" id="BoxMesh_TableLeg"]
 size = Vector3(0.1, 0.75, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_MetalDark"]
+albedo_color = Color(0.15, 0.16, 0.16, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jbj1t"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_Chair"]
 size = Vector3(0.55, 0.45, 0.55)
@@ -82,6 +69,12 @@ height = 0.22
 radius = 0.055
 height = 0.11
 
+[sub_resource type="StandardMaterial3D" id="Mat_LampBulb"]
+albedo_color = Color(1, 0.92, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.55, 1)
+emission_energy_multiplier = 3.0
+
 [sub_resource type="BoxMesh" id="BoxMesh_Receiver"]
 size = Vector3(0.065, 0.075, 0.34)
 
@@ -95,19 +88,37 @@ top_radius = 0.032
 bottom_radius = 0.032
 height = 0.18
 
+[sub_resource type="StandardMaterial3D" id="Mat_WoodStock"]
+albedo_color = Color(0.24, 0.15, 0.09, 1)
+roughness = 0.75
+
 [sub_resource type="BoxMesh" id="BoxMesh_Stock"]
 size = Vector3(0.055, 0.105, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_muem4"]
 
 [sub_resource type="CapsuleMesh" id="CapMesh_Torso"]
 radius = 0.23
 height = 0.78
 
+[sub_resource type="StandardMaterial3D" id="Mat_DealerSuit"]
+albedo_color = Color(0.09, 0.09, 0.1, 1)
+roughness = 0.85
+
 [sub_resource type="SphereMesh" id="SphereMesh_Head"]
 radius = 0.165
 height = 0.33
 
+[sub_resource type="StandardMaterial3D" id="Mat_BlackVoid"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 0.95
+
 [sub_resource type="BoxMesh" id="BoxMesh_Mask"]
 size = Vector3(0.24, 0.27, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="Mat_DealerMask"]
+albedo_color = Color(0.74, 0.72, 0.64, 1)
+roughness = 0.6
 
 [sub_resource type="BoxMesh" id="BoxMesh_EyeSlit"]
 size = Vector3(0.055, 0.022, 0.02)
@@ -116,199 +127,243 @@ size = Vector3(0.055, 0.022, 0.02)
 radius = 0.065
 height = 0.48
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_dp3eg"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMat_Retro"]
 shader = ExtResource("2_shader")
+shader_parameter/virtual_resolution = Vector2(480, 270)
+shader_parameter/dither_spread = 0.06
+shader_parameter/color_steps = 10.0
+shader_parameter/grain_strength = 0.032
+shader_parameter/aberration_strength = 0.0018
+shader_parameter/vignette_strength = 0.45
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2094362886]
+script = ExtResource("1_85g3d")
 
-[node name="GameController" type="Node" parent="."]
+[node name="GameController" type="Node" parent="." unique_id=418806163]
 script = ExtResource("1_ctrl")
 auto_advance = false
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1026047285]
 environment = SubResource("Environment_room")
 
-[node name="RoomGeometry" type="Node3D" parent="."]
+[node name="RoomGeometry" type="Node3D" parent="." unique_id=2005840698]
 
-[node name="Floor" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="Floor" type="MeshInstance3D" parent="RoomGeometry" unique_id=678450368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_Floor")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="Ceiling" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="Ceiling" type="MeshInstance3D" parent="RoomGeometry" unique_id=1615417511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
 mesh = SubResource("BoxMesh_Floor")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="BackWall" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="BackWall" type="MeshInstance3D" parent="RoomGeometry" unique_id=1988855096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -3.2)
 mesh = SubResource("BoxMesh_WallFB")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="FrontWall" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="FrontWall" type="MeshInstance3D" parent="RoomGeometry" unique_id=1874982129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 3.2)
 mesh = SubResource("BoxMesh_WallFB")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="LeftWall" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="LeftWall" type="MeshInstance3D" parent="RoomGeometry" unique_id=63185988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.9, 0)
 mesh = SubResource("BoxMesh_WallLR")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="RightWall" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="RightWall" type="MeshInstance3D" parent="RoomGeometry" unique_id=588477315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.9, 0)
 mesh = SubResource("BoxMesh_WallLR")
 surface_material_override/0 = SubResource("Mat_ConcreteDark")
 
-[node name="Table" type="Node3D" parent="RoomGeometry"]
+[node name="Table" type="Node3D" parent="RoomGeometry" unique_id=827162310]
 
-[node name="TableTop" type="MeshInstance3D" parent="RoomGeometry/Table"]
+[node name="TableTop" type="MeshInstance3D" parent="RoomGeometry/Table" unique_id=305445540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 mesh = SubResource("BoxMesh_TableTop")
 surface_material_override/0 = SubResource("Mat_TableTop")
 
-[node name="LegFL" type="MeshInstance3D" parent="RoomGeometry/Table"]
+[node name="LegFL" type="MeshInstance3D" parent="RoomGeometry/Table" unique_id=885132161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.375, 0.52)
 mesh = SubResource("BoxMesh_TableLeg")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="LegFR" type="MeshInstance3D" parent="RoomGeometry/Table"]
+[node name="LegFR" type="MeshInstance3D" parent="RoomGeometry/Table" unique_id=554998307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.375, 0.52)
 mesh = SubResource("BoxMesh_TableLeg")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="LegBL" type="MeshInstance3D" parent="RoomGeometry/Table"]
+[node name="LegBL" type="MeshInstance3D" parent="RoomGeometry/Table" unique_id=1607426120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.375, -0.52)
 mesh = SubResource("BoxMesh_TableLeg")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="LegBR" type="MeshInstance3D" parent="RoomGeometry/Table"]
+[node name="LegBR" type="MeshInstance3D" parent="RoomGeometry/Table" unique_id=2137284514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.375, -0.52)
 mesh = SubResource("BoxMesh_TableLeg")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="PlayerChair" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="SelfAimZone" type="StaticBody3D" parent="RoomGeometry/Table" unique_id=1385164136]
+metadata/interact_kind = "self_zone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomGeometry/Table/SelfAimZone" unique_id=1850439839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.52)
+shape = SubResource("BoxShape3D_jbj1t")
+
+[node name="PlayerChair" type="MeshInstance3D" parent="RoomGeometry" unique_id=2129915849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 1.05)
 mesh = SubResource("BoxMesh_Chair")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="DealerChair" type="MeshInstance3D" parent="RoomGeometry"]
+[node name="DealerChair" type="MeshInstance3D" parent="RoomGeometry" unique_id=94747296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, -1.05)
 mesh = SubResource("BoxMesh_Chair")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="OverheadLamp" type="Node3D" parent="RoomGeometry"]
+[node name="OverheadLamp" type="Node3D" parent="RoomGeometry" unique_id=130464312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
 
-[node name="Cord" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp"]
+[node name="Cord" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp" unique_id=1253284836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 mesh = SubResource("CylMesh_Cord")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="Shade" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp"]
+[node name="Shade" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp" unique_id=447157710]
 mesh = SubResource("CylMesh_Shade")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="Bulb" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp"]
+[node name="Bulb" type="MeshInstance3D" parent="RoomGeometry/OverheadLamp" unique_id=724215646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
 mesh = SubResource("SphereMesh_Bulb")
 surface_material_override/0 = SubResource("Mat_LampBulb")
 
-[node name="OverheadSpot" type="SpotLight3D" parent="RoomGeometry/OverheadLamp"]
+[node name="OverheadSpot" type="SpotLight3D" parent="RoomGeometry/OverheadLamp" unique_id=714333446]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.1, 0)
 light_color = Color(0.95, 0.88, 0.68, 1)
 light_energy = 9.0
 shadow_enabled = true
 spot_range = 6.5
-spot_angle = 52.0
 spot_attenuation = 1.1
+spot_angle = 52.0
 
-[node name="DealerRimLight" type="OmniLight3D" parent="RoomGeometry"]
+[node name="DealerRimLight" type="OmniLight3D" parent="RoomGeometry" unique_id=139759960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2.2)
 light_color = Color(0.4, 0.52, 0.36, 1)
 light_energy = 0.75
 omni_range = 4.0
 
-[node name="CameraRig" type="Node3D" parent="."]
+[node name="CameraRig" type="Node3D" parent="." unique_id=1967967515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 1.08)
 
-[node name="PlayerCamera" type="Camera3D" parent="CameraRig"]
+[node name="PlayerCamera" type="Camera3D" parent="CameraRig" unique_id=666780965]
 transform = Transform3D(1, 0, 0, 0, 0.96126, 0.27564, 0, -0.27564, 0.96126, 0, 0, 0)
 fov = 58.0
 
-[node name="ShotgunAnchor" type="Node3D" parent="."]
+[node name="ShotgunAnchor" type="Node3D" parent="." unique_id=998210373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0.04)
+script = ExtResource("3_choun")
 
-[node name="ShotgunModel" type="Node3D" parent="ShotgunAnchor"]
+[node name="ShotgunModel" type="Node3D" parent="ShotgunAnchor" unique_id=25718143]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
-[node name="Receiver" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel"]
+[node name="Receiver" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel" unique_id=1439590867]
 mesh = SubResource("BoxMesh_Receiver")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="Barrel" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel"]
+[node name="Barrel" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel" unique_id=587023357]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.018, -0.4)
 mesh = SubResource("CylMesh_Barrel")
 surface_material_override/0 = SubResource("Mat_MetalDark")
 
-[node name="Pump" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel"]
+[node name="Pump" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel" unique_id=914409989]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.018, -0.28)
 mesh = SubResource("CylMesh_Pump")
 surface_material_override/0 = SubResource("Mat_WoodStock")
 
-[node name="Stock" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel"]
+[node name="Stock" type="MeshInstance3D" parent="ShotgunAnchor/ShotgunModel" unique_id=1484405594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018, 0.29)
 mesh = SubResource("BoxMesh_Stock")
 surface_material_override/0 = SubResource("Mat_WoodStock")
 
-[node name="DealerAnchor" type="Node3D" parent="."]
+[node name="ShotgunCollider" type="StaticBody3D" parent="ShotgunAnchor" unique_id=1060450299]
+metadata/interact_kind = "shotgun"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShotgunAnchor/ShotgunCollider" unique_id=1521885959]
+shape = SubResource("BoxShape3D_muem4")
+
+[node name="DealerAnchor" type="Node3D" parent="." unique_id=1394449224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.02)
+script = ExtResource("4_ya4ey")
 
-[node name="DealerBody" type="Node3D" parent="DealerAnchor"]
+[node name="DealerBody" type="Node3D" parent="DealerAnchor" unique_id=714181720]
 
-[node name="Torso" type="MeshInstance3D" parent="DealerAnchor/DealerBody"]
+[node name="Torso" type="MeshInstance3D" parent="DealerAnchor/DealerBody" unique_id=134862920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 mesh = SubResource("CapMesh_Torso")
 surface_material_override/0 = SubResource("Mat_DealerSuit")
 
-[node name="Head" type="MeshInstance3D" parent="DealerAnchor/DealerBody"]
+[node name="Head" type="MeshInstance3D" parent="DealerAnchor/DealerBody" unique_id=520338858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0.02)
 mesh = SubResource("SphereMesh_Head")
 surface_material_override/0 = SubResource("Mat_BlackVoid")
 
-[node name="Mask" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head"]
+[node name="Mask" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head" unique_id=1568585056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.14)
 mesh = SubResource("BoxMesh_Mask")
 surface_material_override/0 = SubResource("Mat_DealerMask")
 
-[node name="EyeLeft" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head/Mask"]
+[node name="EyeLeft" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head/Mask" unique_id=688799465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.035, 0.038)
 mesh = SubResource("BoxMesh_EyeSlit")
 surface_material_override/0 = SubResource("Mat_BlackVoid")
 
-[node name="EyeRight" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head/Mask"]
+[node name="EyeRight" type="MeshInstance3D" parent="DealerAnchor/DealerBody/Head/Mask" unique_id=226671175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.035, 0.038)
 mesh = SubResource("BoxMesh_EyeSlit")
 surface_material_override/0 = SubResource("Mat_BlackVoid")
 
-[node name="ArmLeft" type="MeshInstance3D" parent="DealerAnchor/DealerBody"]
+[node name="ArmLeft" type="MeshInstance3D" parent="DealerAnchor/DealerBody" unique_id=487009396]
 transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, -0.26, 0.44, 0.2)
 mesh = SubResource("CapMesh_Arm")
 surface_material_override/0 = SubResource("Mat_DealerSuit")
 
-[node name="ArmRight" type="MeshInstance3D" parent="DealerAnchor/DealerBody"]
+[node name="ArmRight" type="MeshInstance3D" parent="DealerAnchor/DealerBody" unique_id=399852753]
 transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, 0.26, 0.44, 0.2)
 mesh = SubResource("CapMesh_Arm")
 surface_material_override/0 = SubResource("Mat_DealerSuit")
 
-[node name="PostProcessLayer" type="CanvasLayer" parent="."]
+[node name="DealerCollider" type="StaticBody3D" parent="DealerAnchor" unique_id=1418831475]
+metadata/interact_kind = "dealer"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DealerAnchor/DealerCollider" unique_id=1522308031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_dp3eg")
+
+[node name="PostProcessLayer" type="CanvasLayer" parent="." unique_id=1567508334]
 layer = 10
 
-[node name="RetroShaderRect" type="ColorRect" parent="PostProcessLayer"]
+[node name="RetroShaderRect" type="ColorRect" parent="PostProcessLayer" unique_id=1071591284]
+material = SubResource("ShaderMat_Retro")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-material = SubResource("ShaderMat_Retro")
+
+[node name="AudioDirector" type="Node" parent="." unique_id=1810876491]
+script = ExtResource("6_eb6dy")
+
+[node name="TableRaycaster" type="Node" parent="." unique_id=1926482165]
+script = ExtResource("7_trceg")
+
+[node name="ChargeMonitor" type="Node3D" parent="." unique_id=1097800525]
+transform = Transform3D(0.88294756, 0.08152288, -0.46233922, 0, 0.9848077, 0.17364818, 0.46947157, -0.15332223, 0.8695336, 0.76, 0.89, -0.34)
+script = ExtResource("8_a8y0u")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=514477469]
+script = ExtResource("9_jkv2x")

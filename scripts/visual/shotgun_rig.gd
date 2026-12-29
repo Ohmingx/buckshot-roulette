@@ -1,0 +1,194 @@
+class_name ShotgunRig
+extends Node3D
+## Procedural tween rig for shotgun aiming, dramatic fire recoil, barrel saw-off, and shell ejection.
+
+signal fired_impact(shooter: int, target: int, shell_type: int)
+
+@export var model_node: Node3D
+@export var barrel_node: MeshInstance3D
+@export var pump_node: MeshInstance3D
+
+var _rest_pos: Vector3 = Vector3.ZERO
+var _rest_rot: Vector3 = Vector3(0.0, PI * 0.5, 0.0)
+var _muzzle_flash: OmniLight3D
+var _is_aiming: bool = false
+
+var _mat_shell_live: StandardMaterial3D
+var _mat_shell_blank: StandardMaterial3D
+
+
+func _ready() -> void:
+	if model_node == null and has_node("ShotgunModel"):
+		model_node = get_node("ShotgunModel") as Node3D
+	if barrel_node == null and has_node("ShotgunModel/Barrel"):
+		barrel_node = get_node("ShotgunModel/Barrel") as MeshInstance3D
+	if pump_node == null and has_node("ShotgunModel/Pump"):
+		pump_node = get_node("ShotgunModel/Pump") as MeshInstance3D
+
+	if model_node != null:
+		_rest_pos = model_node.position
+		_rest_rot = model_node.rotation
+
+	var cs: CollisionShape3D = get_node_or_null("ShotgunCollider/CollisionShape3D") as CollisionShape3D
+	if cs != null and cs.shape is BoxShape3D:
+		(cs.shape as BoxShape3D).size = Vector3(0.98, 0.16, 0.22)
+
+	_build_muzzle_flash()
+	_init_shell_materials()
+
+
+func set_sawed(active: bool) -> void:
+	if barrel_node == null:
+		return
+	if active:
+		barrel_node.scale = Vector3(1.0, 0.52, 1.0)
+		barrel_node.position = Vector3(0.0, 0.018, -0.28)
+	else:
+		barrel_node.scale = Vector3.ONE
+		barrel_node.position = Vector3(0.0, 0.018, -0.4)
+
+
+func set_highlighted(active: bool) -> void:
+	if model_node == null or _is_aiming:
+		return
+	var target_y: float = _rest_pos.y + (0.032 if active else 0.0)
+	var tw: Tween = create_tween()
+	tw.tween_property(model_node, "position:y", target_y, 0.12).set_trans(Tween.TRANS_QUAD)
+
+
+func animate_aim_and_fire(
+	shooter: GameTypes.TurnOwner,
+	target: GameTypes.ShootTarget,
+	shell: GameTypes.ShellType
+) -> void:
+	if model_node == null:
+		fired_impact.emit(int(shooter), int(target), int(shell))
+		return
+
+	_is_aiming = true
+	var aim_pos: Vector3
+	var aim_yaw: float
+	if shooter == GameTypes.TurnOwner.PLAYER:
+		if target == GameTypes.ShootTarget.DEALER:
+			aim_pos = Vector3(0.0, 0.24, 0.34)
+			aim_yaw = 0.0
+		else:
+			aim_pos = Vector3(0.0, 0.26, 0.42)
+			aim_yaw = PI
+	else:
+		if target == GameTypes.ShootTarget.PLAYER:
+			aim_pos = Vector3(0.0, 0.24, -0.34)
+			aim_yaw = PI
+		else:
+			aim_pos = Vector3(0.0, 0.26, -0.42)
+			aim_yaw = 0.0
+
+	var tw_aim: Tween = create_tween()
+	tw_aim.set_parallel(true)
+	tw_aim.tween_property(model_node, "position", aim_pos, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw_aim.tween_property(model_node, "rotation", Vector3(0.0, aim_yaw, 0.0), 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await tw_aim.finished
+
+	# Dramatic beat before pulling the trigger.
+	await get_tree().create_timer(0.45).timeout
+
+	fired_impact.emit(int(shooter), int(target), int(shell))
+
+	if shell == GameTypes.ShellType.LIVE:
+		if _muzzle_flash != null:
+			_muzzle_flash.light_energy = 8.0
+			_muzzle_flash.visible = true
+		var recoil_dir: Vector3 = model_node.transform.basis.z * 0.14
+		var tw_recoil: Tween = create_tween()
+		tw_recoil.tween_property(model_node, "position", aim_pos + recoil_dir + Vector3(0.0, 0.05, 0.0), 0.06)
+		tw_recoil.tween_property(model_node, "rotation:x", 0.18 if aim_yaw == 0.0 else -0.18, 0.06)
+		await tw_recoil.finished
+		if _muzzle_flash != null:
+			_muzzle_flash.visible = false
+	else:
+		var tw_click: Tween = create_tween()
+		tw_click.tween_property(model_node, "position:y", aim_pos.y - 0.015, 0.05)
+		tw_click.tween_property(model_node, "position:y", aim_pos.y, 0.07)
+		await tw_click.finished
+
+	await _animate_rack_and_eject(shell)
+
+	var tw_rest: Tween = create_tween()
+	tw_rest.set_parallel(true)
+	tw_rest.tween_property(model_node, "position", _rest_pos, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw_rest.tween_property(model_node, "rotation", _rest_rot, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await tw_rest.finished
+	_is_aiming = false
+
+
+func animate_beer_eject(shell: GameTypes.ShellType) -> void:
+	if model_node == null:
+		return
+	_is_aiming = true
+	var tw_lift: Tween = create_tween()
+	tw_lift.tween_property(model_node, "position:y", _rest_pos.y + 0.14, 0.18).set_trans(Tween.TRANS_QUAD)
+	await tw_lift.finished
+	await _animate_rack_and_eject(shell)
+	var tw_drop: Tween = create_tween()
+	tw_drop.tween_property(model_node, "position", _rest_pos, 0.18).set_trans(Tween.TRANS_QUAD)
+	await tw_drop.finished
+	_is_aiming = false
+
+
+func _animate_rack_and_eject(shell: GameTypes.ShellType) -> void:
+	if pump_node != null:
+		var p_rest: float = pump_node.position.z
+		var tw_pump: Tween = create_tween()
+		tw_pump.tween_property(pump_node, "position:z", p_rest + 0.09, 0.09)
+		tw_pump.tween_property(pump_node, "position:z", p_rest, 0.09)
+		_spawn_ejecting_shell(shell)
+		await tw_pump.finished
+	else:
+		_spawn_ejecting_shell(shell)
+		await get_tree().create_timer(0.18).timeout
+
+
+func _spawn_ejecting_shell(shell: GameTypes.ShellType) -> void:
+	if model_node == null:
+		return
+	var mesh_inst: MeshInstance3D = MeshInstance3D.new()
+	var cyl: CylinderMesh = CylinderMesh.new()
+	cyl.top_radius = 0.014
+	cyl.bottom_radius = 0.014
+	cyl.height = 0.055
+	mesh_inst.mesh = cyl
+	mesh_inst.set_surface_override_material(
+		0,
+		_mat_shell_live if shell == GameTypes.ShellType.LIVE else _mat_shell_blank
+	)
+	add_child(mesh_inst)
+	mesh_inst.global_position = model_node.global_position + Vector3(0.05, 0.06, 0.0)
+	mesh_inst.rotation = Vector3(0.4, 0.3, 1.1)
+
+	var tw: Tween = create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(mesh_inst, "global_position", mesh_inst.global_position + Vector3(0.28, 0.24, 0.12), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(mesh_inst, "rotation", Vector3(3.2, 1.8, 4.0), 0.45)
+	tw.chain().tween_property(mesh_inst, "global_position:y", -0.02, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(mesh_inst.queue_free)
+
+
+func _build_muzzle_flash() -> void:
+	if model_node == null:
+		return
+	_muzzle_flash = OmniLight3D.new()
+	_muzzle_flash.position = Vector3(0.0, 0.04, -0.68)
+	_muzzle_flash.light_color = Color(1.0, 0.78, 0.38)
+	_muzzle_flash.omni_range = 3.5
+	_muzzle_flash.visible = false
+	model_node.add_child(_muzzle_flash)
+
+
+func _init_shell_materials() -> void:
+	_mat_shell_live = StandardMaterial3D.new()
+	_mat_shell_live.albedo_color = Color(0.85, 0.16, 0.12)
+	_mat_shell_live.roughness = 0.4
+
+	_mat_shell_blank = StandardMaterial3D.new()
+	_mat_shell_blank.albedo_color = Color(0.25, 0.42, 0.62)
+	_mat_shell_blank.roughness = 0.45
