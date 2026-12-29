@@ -19,9 +19,9 @@
   - **Files:** `res://scripts/core/dealer_ai.gd`, `res://scripts/core/game_controller.gd` (AI turn hook), `res://tests/test_dealer_ai.gd`, `res://tests/test_runner.tscn`
   - **Verification Note:** Passed `142` Dealer AI assertions (+ `96` core assertions) via Beckett `play_scene("res://tests/test_runner.tscn")`, 0 errors in `game_logs`/`logs_read`.
 
-- [ ] **Milestone 3: Greybox Room, Overhead Lighting & Retro Shader (`res://scenes/main.tscn`)**
+- [x] **Milestone 3: Greybox Room, Overhead Lighting & Retro Shader (`res://scenes/main.tscn`)**
   - **Files:** `project.godot` (`run/main_scene`), `res://shaders/retro_horror.gdshader`, `res://scenes/main.tscn`
-  - **Verification Note:** _Pending_
+  - **Verification Note:** Verified `res://scenes/main.tscn` via Beckett `play_scene`, `game_logs`, `logs_read`, and `screenshot`; 0 errors, confirmed 480x270 4x4 Bayer olive-amber framing and `mouse_filter = 2` (`MOUSE_FILTER_IGNORE`).
 
 - [ ] **Milestone 4: Raycast Controls, Shotgun/Dealer Tweens, Charge Monitor & Audio Hooks**
   - **Files:** `res://scripts/audio/audio_director.gd`, `res://assets/audio/.gitkeep`, `res://scripts/visual/table_raycaster.gd`, `res://scripts/visual/shotgun_rig.gd`, `res://scripts/visual/dealer_rig.gd`, `res://scripts/visual/charge_monitor.gd`, `res://scripts/visual/hud_overlay.gd`, `res://scenes/main.tscn`
