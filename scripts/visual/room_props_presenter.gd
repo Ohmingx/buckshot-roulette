@@ -26,12 +26,17 @@ func _ready() -> void:
 
 
 func _tune_cool_environment() -> void:
+	var is_compat: bool = RenderingServer.get_current_rendering_method() == "gl_compatibility"
 	var we: WorldEnvironment = get_node_or_null("../WorldEnvironment") as WorldEnvironment
 	if we != null and we.environment != null:
 		we.environment.ambient_light_color = Color(0.05, 0.095, 0.095)
-		we.environment.ambient_light_energy = 0.38
+		we.environment.ambient_light_energy = 0.52 if is_compat else 0.38
 		we.environment.fog_light_color = Color(0.025, 0.045, 0.045)
-		we.environment.fog_density = 0.065
+		we.environment.fog_density = 0.055 if is_compat else 0.065
+	if is_compat:
+		var rim: OmniLight3D = get_node_or_null("../RoomGeometry/DealerRimLight") as OmniLight3D
+		if rim != null:
+			rim.light_energy = maxf(rim.light_energy, 2.15)
 	_upgrade_lamp()
 	_upgrade_chairs()
 	_spawn_table_mat_and_decals()

@@ -12,14 +12,9 @@ uniform float vignette_strength : hint_range(0.0, 1.0) = 0.48;
 float bayer_4x4(ivec2 pos) {
 	int x = pos.x & 3;
 	int y = pos.y & 3;
-	int idx = y * 4 + x;
-	const float m[16] = float[16](
-		0.0 / 16.0,  8.0 / 16.0,  2.0 / 16.0, 10.0 / 16.0,
-		12.0 / 16.0, 4.0 / 16.0, 14.0 / 16.0,  6.0 / 16.0,
-		3.0 / 16.0, 11.0 / 16.0,  1.0 / 16.0,  9.0 / 16.0,
-		15.0 / 16.0, 7.0 / 16.0, 13.0 / 16.0,  5.0 / 16.0
-	);
-	return m[idx] - 0.5;
+	int a = x ^ y;
+	int idx = ((a & 1) << 3) | ((y & 1) << 2) | (a & 2) | ((y & 2) >> 1);
+	return float(idx) / 16.0 - 0.5;
 }
 
 float hash12(vec2 p) {

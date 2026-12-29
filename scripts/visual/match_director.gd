@@ -251,7 +251,7 @@ func _on_turn_changed(current_turn: int) -> void:
 	_refresh_status()
 	if hud != null:
 		if current_turn == int(GameTypes.TurnOwner.PLAYER):
-			hud.set_hint("Your turn — Click Shotgun to aim  |  [1/S] Self  [2/D] Dealer")
+			hud.set_hint(_player_idle_hint())
 		else:
 			hud.set_hint("Dealer's turn...")
 	if current_turn == int(GameTypes.TurnOwner.DEALER) and not _dealer_loop_active:
@@ -362,21 +362,22 @@ func _on_hovered_changed(target_kind: String, payload: int) -> void:
 		items_presenter.set_hovered_slot(hover_slot)
 
 	if hud != null and can_player_act:
+		var is_touch: bool = DisplayServer.is_touchscreen_available()
 		if _aiming_shotgun:
 			if target_kind == "dealer":
-				hud.set_hint("Click to Shoot Dealer  [2/D]")
+				hud.set_hint("Tap to Shoot Dealer" if is_touch else "Click to Shoot Dealer  [2/D]")
 			elif target_kind == "self_zone":
-				hud.set_hint("Click to Shoot Self (Blank = Extra Turn)  [1/S]")
+				hud.set_hint("Tap to Shoot Self (Blank = Extra Turn)" if is_touch else "Click to Shoot Self (Blank = Extra Turn)  [1/S]")
 			else:
-				hud.set_hint("Choose Target: Click Dealer [2/D] or Self [1/S]")
+				hud.set_hint(_aim_prompt_hint())
 		else:
 			if target_kind == "shotgun":
-				hud.set_hint("Click Shotgun to Aim  |  [1/S] Self  [2/D] Dealer")
+				hud.set_hint("Tap Shotgun to Aim" if is_touch else "Click Shotgun to Aim  |  [1/S] Self  [2/D] Dealer")
 			elif target_kind == "item_slot" and payload >= 0 and payload < controller.state.player_items.size():
 				var it: GameTypes.ItemType = controller.state.player_items[payload]
 				hud.set_hint("%s — %s" % [GameTypes.item_display_name(it), GameTypes.item_description(it)])
 			else:
-				hud.set_hint("Your turn — Click Shotgun / Item  |  [1/S] Self  [2/D] Dealer")
+				hud.set_hint(_player_idle_hint())
 
 
 func _on_clicked_target(target_kind: String, payload: int) -> void:
@@ -388,7 +389,7 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 	if target_kind == "shotgun" and not _aiming_shotgun:
 		_set_aiming(true)
 		if hud != null:
-			hud.set_hint("Choose Target: Click Dealer [2/D] or Self [1/S]")
+			hud.set_hint(_aim_prompt_hint())
 		return
 
 	if _aiming_shotgun:
@@ -405,7 +406,19 @@ func _on_clicked_target(target_kind: String, payload: int) -> void:
 func _cancel_aim() -> void:
 	_set_aiming(false)
 	if hud != null:
-		hud.set_hint("Your turn — Click Shotgun to aim  |  [1/S] Self  [2/D] Dealer")
+		hud.set_hint(_player_idle_hint())
+
+
+func _player_idle_hint() -> String:
+	if DisplayServer.is_touchscreen_available():
+		return "Your turn — Tap Shotgun to aim or tap an Item"
+	return "Your turn — Click Shotgun to aim  |  [1/S] Self  [2/D] Dealer"
+
+
+func _aim_prompt_hint() -> String:
+	if DisplayServer.is_touchscreen_available():
+		return "Tap Dealer, Self, or a button below"
+	return "Choose Target: Click Dealer [2/D] or Self [1/S]"
 
 
 func _set_aiming(enabled: bool) -> void:

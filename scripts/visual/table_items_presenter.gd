@@ -100,7 +100,7 @@ func _sync_side(
 
 func _build_slot_grids() -> void:
 	var shape: BoxShape3D = BoxShape3D.new()
-	shape.size = Vector3(0.11, 0.14, 0.11)
+	shape.size = Vector3(0.125, 0.15, 0.125)
 
 	var pad_mesh: BoxMesh = BoxMesh.new()
 	pad_mesh.size = Vector3(0.115, 0.002, 0.115)

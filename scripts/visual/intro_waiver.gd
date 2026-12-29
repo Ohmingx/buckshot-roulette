@@ -196,7 +196,7 @@ func _build_collider() -> void:
 
 	_collision_shape = CollisionShape3D.new()
 	var box: BoxShape3D = BoxShape3D.new()
-	box.size = Vector3(0.26, 0.05, 0.34)
+	box.size = Vector3(0.30, 0.06, 0.38)
 	_collision_shape.shape = box
 	_collision_shape.position = Vector3(0.0, 0.015, 0.0)
 	_collider.add_child(_collision_shape)

@@ -65,6 +65,15 @@ func _ready() -> void:
 	_static_player = _create_loop_player("AmbienceCRTStatic", ambience_static, -24.0, false)
 
 
+func _input(event: InputEvent) -> void:
+	# Mobile browsers suspend WebAudio until the first user gesture; ensure ambience plays cleanly.
+	if (event is InputEventScreenTouch or event is InputEventMouseButton or event is InputEventKey) and event.is_pressed():
+		if _hum_player != null and _hum_player.stream != null and not _hum_player.playing:
+			_hum_player.play()
+		if _drone_player != null and _drone_player.stream != null and not _drone_player.playing:
+			_drone_player.play()
+
+
 func play_door_lock() -> void:
 	var slam_clip: AudioStream = sfx_deadbolt_heavy if sfx_deadbolt_heavy != null else sfx_door_slam
 	_play_stream(slam_clip, false, -3.0)

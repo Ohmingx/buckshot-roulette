@@ -51,7 +51,7 @@ var _blackout: ColorRect
 var _title_label: Label
 var _caption_bg: ColorRect
 var _caption_label: Label
-var _skip_label: Label
+var _skip_button: Button
 
 var _run_id: int = 0
 var _active: bool = false
@@ -273,7 +273,7 @@ func _run_sequence(my_run: int) -> void:
 	_waiting_for_sign = true
 	if waiver != null:
 		waiver.set_interactive(true)
-	_set_caption_static("Click Waiver or [Space] to Sign")
+	_set_caption_static("Tap Waiver to Sign" if DisplayServer.is_touchscreen_available() else "Click Waiver or [Space] to Sign")
 
 	while my_run == _run_id and is_inside_tree() and not _signed_triggered:
 		await get_tree().process_frame
@@ -415,7 +415,8 @@ func _prepare_intro_stage() -> void:
 	_title_label.modulate.a = 0.0
 	_title_label.visible = false
 	_clear_caption()
-	_skip_label.visible = true
+	if _skip_button != null:
+		_skip_button.visible = true
 
 
 func _cleanup_and_restore(immediate_waiver_hide: bool) -> void:
@@ -692,18 +693,27 @@ func _build_intro_ui() -> void:
 	_caption_label.visible = false
 	_root_ctrl.add_child(_caption_label)
 
-	_skip_label = Label.new()
-	_skip_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_skip_label.offset_left = -120
-	_skip_label.offset_right = -16
-	_skip_label.offset_top = -32
-	_skip_label.offset_bottom = -10
-	_skip_label.text = "[Esc] Skip"
-	_skip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_skip_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_skip_label.add_theme_font_size_override("font_size", 13)
-	_skip_label.add_theme_color_override("font_color", Color(0.75, 0.73, 0.58, 0.55))
-	_skip_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
-	_skip_label.add_theme_constant_override("outline_size", 3)
-	_skip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root_ctrl.add_child(_skip_label)
+	_skip_button = Button.new()
+	_skip_button.name = "SkipIntroButton"
+	_skip_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_skip_button.offset_left = -124
+	_skip_button.offset_right = -14
+	_skip_button.offset_top = -54
+	_skip_button.offset_bottom = -12
+	_skip_button.custom_minimum_size = Vector2(110, 42)
+	_skip_button.text = "Skip" if DisplayServer.is_touchscreen_available() else "[Esc] Skip"
+	_skip_button.focus_mode = Control.FOCUS_NONE
+	_skip_button.add_theme_font_size_override("font_size", 14)
+	_skip_button.add_theme_color_override("font_color", Color(0.86, 0.83, 0.66, 0.90))
+	var skip_sb: StyleBoxFlat = StyleBoxFlat.new()
+	skip_sb.bg_color = Color(0.04, 0.05, 0.04, 0.72)
+	skip_sb.border_color = Color(0.45, 0.43, 0.30, 0.55)
+	skip_sb.set_border_width_all(1)
+	skip_sb.set_content_margin_all(8)
+	_skip_button.add_theme_stylebox_override("normal", skip_sb)
+	var skip_hover: StyleBoxFlat = skip_sb.duplicate() as StyleBoxFlat
+	skip_hover.bg_color = Color(0.14, 0.16, 0.12, 0.88)
+	_skip_button.add_theme_stylebox_override("hover", skip_hover)
+	_skip_button.add_theme_stylebox_override("pressed", skip_hover)
+	_skip_button.pressed.connect(skip_now)
+	_root_ctrl.add_child(_skip_button)

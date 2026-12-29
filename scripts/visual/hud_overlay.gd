@@ -145,59 +145,72 @@ func _build_ui() -> void:
 	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_hint_label)
 
+	var is_touch: bool = DisplayServer.is_touchscreen_available()
+
 	_aim_bar = HBoxContainer.new()
 	_aim_bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_aim_bar.offset_left = -190
-	_aim_bar.offset_right = 190
-	_aim_bar.offset_top = -86
+	_aim_bar.offset_left = -280
+	_aim_bar.offset_right = 280
+	_aim_bar.offset_top = -104
 	_aim_bar.offset_bottom = -48
 	_aim_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	_aim_bar.add_theme_constant_override("separation", 12)
+	_aim_bar.add_theme_constant_override("separation", 16)
 	_aim_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_aim_bar.visible = false
 	_root.add_child(_aim_bar)
 
 	var btn_dealer: Button = Button.new()
-	btn_dealer.text = "Shoot Dealer [2/D]"
-	btn_dealer.focus_mode = Control.FOCUS_NONE
+	btn_dealer.text = "Shoot Dealer" if is_touch else "Shoot Dealer [2/D]"
+	btn_dealer.custom_minimum_size = Vector2(168, 50)
+	_style_touch_button(btn_dealer, Color(0.55, 0.16, 0.12))
 	btn_dealer.pressed.connect(func() -> void: shoot_dealer_pressed.emit())
 	_aim_bar.add_child(btn_dealer)
 
 	var btn_self: Button = Button.new()
-	btn_self.text = "Shoot Self [1/S]"
-	btn_self.focus_mode = Control.FOCUS_NONE
+	btn_self.text = "Shoot Self" if is_touch else "Shoot Self [1/S]"
+	btn_self.custom_minimum_size = Vector2(160, 50)
+	_style_touch_button(btn_self, Color(0.26, 0.36, 0.22))
 	btn_self.pressed.connect(func() -> void: shoot_self_pressed.emit())
 	_aim_bar.add_child(btn_self)
 
 	var btn_cancel: Button = Button.new()
-	btn_cancel.text = "Cancel [Esc]"
-	btn_cancel.focus_mode = Control.FOCUS_NONE
+	btn_cancel.text = "Cancel" if is_touch else "Cancel [Esc]"
+	btn_cancel.custom_minimum_size = Vector2(128, 50)
+	_style_touch_button(btn_cancel, Color(0.22, 0.22, 0.20))
 	btn_cancel.pressed.connect(func() -> void: cancel_aim_pressed.emit())
 	_aim_bar.add_child(btn_cancel)
 
 	_end_panel = PanelContainer.new()
 	_end_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_end_panel.offset_left = -180
-	_end_panel.offset_right = 180
-	_end_panel.offset_top = -70
-	_end_panel.offset_bottom = 70
+	_end_panel.offset_left = -220
+	_end_panel.offset_right = 220
+	_end_panel.offset_top = -95
+	_end_panel.offset_bottom = 95
+	var panel_sb: StyleBoxFlat = StyleBoxFlat.new()
+	panel_sb.bg_color = Color(0.03, 0.035, 0.03, 0.90)
+	panel_sb.border_color = Color(0.45, 0.42, 0.28, 0.85)
+	panel_sb.set_border_width_all(2)
+	panel_sb.set_content_margin_all(20)
+	_end_panel.add_theme_stylebox_override("panel", panel_sb)
 	_end_panel.visible = false
 	_root.add_child(_end_panel)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 14)
+	vbox.add_theme_constant_override("separation", 18)
 	_end_panel.add_child(vbox)
 
 	_end_title = Label.new()
 	_end_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_end_title.add_theme_font_size_override("font_size", 22)
+	_end_title.add_theme_font_size_override("font_size", 24)
 	_end_title.add_theme_color_override("font_color", Color(0.95, 0.8, 0.45))
+	_end_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(_end_title)
 
 	var btn_restart: Button = Button.new()
 	btn_restart.text = "Play Again"
-	btn_restart.focus_mode = Control.FOCUS_NONE
+	btn_restart.custom_minimum_size = Vector2(220, 54)
+	_style_touch_button(btn_restart, Color(0.32, 0.34, 0.20))
 	btn_restart.pressed.connect(func() -> void: restart_match_pressed.emit())
 	vbox.add_child(btn_restart)
 
@@ -206,3 +219,21 @@ func _build_ui() -> void:
 	_fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_fade_rect)
+
+
+func _style_touch_button(btn: Button, accent: Color) -> void:
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.add_theme_font_size_override("font_size", 16)
+	btn.add_theme_color_override("font_color", Color(0.95, 0.92, 0.78))
+	var normal: StyleBoxFlat = StyleBoxFlat.new()
+	normal.bg_color = Color(0.06, 0.07, 0.06, 0.92)
+	normal.border_color = accent
+	normal.set_border_width_all(2)
+	normal.set_content_margin_all(10)
+	var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(accent.r * 0.45, accent.g * 0.45, accent.b * 0.45, 0.95)
+	var pressed: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(accent.r * 0.65, accent.g * 0.65, accent.b * 0.65, 0.98)
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", pressed)
