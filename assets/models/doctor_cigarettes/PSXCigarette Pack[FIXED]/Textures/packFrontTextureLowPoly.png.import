@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq0elm4cq68hv"
-path.s3tc="res://.godot/imported/packFrontTextureLowPoly.png-fd11cdd311f86cb7e85689522739e5be.s3tc.ctex"
+path.s3tc="res://.godot/imported/packFrontTextureLowPoly.png-b5be6bc94c3fb5f10aace3398dddabe7.s3tc.ctex"
+path.etc2="res://.godot/imported/packFrontTextureLowPoly.png-b5be6bc94c3fb5f10aace3398dddabe7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/doctor_cigarettes/PSXCigarette Pack[FIXED]/textures/packFrontTextureLowPoly.png"
-dest_files=["res://.godot/imported/packFrontTextureLowPoly.png-fd11cdd311f86cb7e85689522739e5be.s3tc.ctex"]
+source_file="res://assets/models/doctor_cigarettes/PSXCigarette Pack[FIXED]/Textures/packFrontTextureLowPoly.png"
+dest_files=["res://.godot/imported/packFrontTextureLowPoly.png-b5be6bc94c3fb5f10aace3398dddabe7.s3tc.ctex", "res://.godot/imported/packFrontTextureLowPoly.png-b5be6bc94c3fb5f10aace3398dddabe7.etc2.ctex"]
 
 [params]
 

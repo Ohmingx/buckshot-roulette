@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boub0cboqt7rh"
-path.s3tc="res://.godot/imported/overUnderRef.png-bcaaec6551c83cfe2f51c2348ef32848.s3tc.ctex"
+path.s3tc="res://.godot/imported/overUnderRef.png-bca10c69935960ab7e4fd857a9bccd5e.s3tc.ctex"
+path.etc2="res://.godot/imported/overUnderRef.png-bca10c69935960ab7e4fd857a9bccd5e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/overUnderShotGun/textures/overUnderRef.png"
-dest_files=["res://.godot/imported/overUnderRef.png-bcaaec6551c83cfe2f51c2348ef32848.s3tc.ctex"]
+source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/overUnderShotGun/Textures/overUnderRef.png"
+dest_files=["res://.godot/imported/overUnderRef.png-bca10c69935960ab7e4fd857a9bccd5e.s3tc.ctex", "res://.godot/imported/overUnderRef.png-bca10c69935960ab7e4fd857a9bccd5e.etc2.ctex"]
 
 [params]
 

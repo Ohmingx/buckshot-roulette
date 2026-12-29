@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3y2gcnnsupl7"
-path.s3tc="res://.godot/imported/shotgunShellTexture.jpg-4d4f692519bed8486d69f1115911d0f2.s3tc.ctex"
+path.s3tc="res://.godot/imported/shotgunShellTexture.jpg-5f54763c86b64abf14eb83bdd05b5f9c.s3tc.ctex"
+path.etc2="res://.godot/imported/shotgunShellTexture.jpg-5f54763c86b64abf14eb83bdd05b5f9c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/pumpActionShotgun/textures/shotgunShellTexture.jpg"
-dest_files=["res://.godot/imported/shotgunShellTexture.jpg-4d4f692519bed8486d69f1115911d0f2.s3tc.ctex"]
+source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/pumpActionShotgun/Textures/shotgunShellTexture.jpg"
+dest_files=["res://.godot/imported/shotgunShellTexture.jpg-5f54763c86b64abf14eb83bdd05b5f9c.s3tc.ctex", "res://.godot/imported/shotgunShellTexture.jpg-5f54763c86b64abf14eb83bdd05b5f9c.etc2.ctex"]
 
 [params]
 

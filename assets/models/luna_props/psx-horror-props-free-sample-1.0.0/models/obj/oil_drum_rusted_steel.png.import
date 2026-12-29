@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ww3ys0dimv57"
 path.s3tc="res://.godot/imported/oil_drum_rusted_steel.png-0c68c094393f16bae8ed0a8cfa562973.s3tc.ctex"
+path.etc2="res://.godot/imported/oil_drum_rusted_steel.png-0c68c094393f16bae8ed0a8cfa562973.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/obj/oil_drum_rusted_steel.png"
-dest_files=["res://.godot/imported/oil_drum_rusted_steel.png-0c68c094393f16bae8ed0a8cfa562973.s3tc.ctex"]
+dest_files=["res://.godot/imported/oil_drum_rusted_steel.png-0c68c094393f16bae8ed0a8cfa562973.s3tc.ctex", "res://.godot/imported/oil_drum_rusted_steel.png-0c68c094393f16bae8ed0a8cfa562973.etc2.ctex"]
 
 [params]
 

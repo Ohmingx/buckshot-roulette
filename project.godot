@@ -45,7 +45,6 @@ common/auto_focus_strategy=1
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
-pointing/emulate_mouse_from_touch=true
 
 [physics]
 
@@ -54,5 +53,5 @@ pointing/emulate_mouse_from_touch=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true

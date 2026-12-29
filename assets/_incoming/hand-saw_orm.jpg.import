@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5kp6o8kcw337"
 path.s3tc="res://.godot/imported/hand-saw_orm.jpg-c110a700a5af23fb58b89a87be3416c1.s3tc.ctex"
+path.etc2="res://.godot/imported/hand-saw_orm.jpg-c110a700a5af23fb58b89a87be3416c1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/_incoming/hand-saw_orm.jpg"
-dest_files=["res://.godot/imported/hand-saw_orm.jpg-c110a700a5af23fb58b89a87be3416c1.s3tc.ctex"]
+dest_files=["res://.godot/imported/hand-saw_orm.jpg-c110a700a5af23fb58b89a87be3416c1.s3tc.ctex", "res://.godot/imported/hand-saw_orm.jpg-c110a700a5af23fb58b89a87be3416c1.etc2.ctex"]
 
 [params]
 

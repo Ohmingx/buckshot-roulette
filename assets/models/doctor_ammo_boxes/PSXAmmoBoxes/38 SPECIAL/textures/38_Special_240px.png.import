@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rav3fu22tytu"
 path.s3tc="res://.godot/imported/38_Special_240px.png-a19cb0e89dfab3644d4cf63990df7e20.s3tc.ctex"
+path.etc2="res://.godot/imported/38_Special_240px.png-a19cb0e89dfab3644d4cf63990df7e20.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/doctor_ammo_boxes/PSXAmmoBoxes/38 SPECIAL/textures/38_Special_240px.png"
-dest_files=["res://.godot/imported/38_Special_240px.png-a19cb0e89dfab3644d4cf63990df7e20.s3tc.ctex"]
+dest_files=["res://.godot/imported/38_Special_240px.png-a19cb0e89dfab3644d4cf63990df7e20.s3tc.ctex", "res://.godot/imported/38_Special_240px.png-a19cb0e89dfab3644d4cf63990df7e20.etc2.ctex"]
 
 [params]
 

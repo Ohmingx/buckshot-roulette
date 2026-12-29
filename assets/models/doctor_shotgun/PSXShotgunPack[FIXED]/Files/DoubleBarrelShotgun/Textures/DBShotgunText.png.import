@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl8ju2stjhbsd"
-path.s3tc="res://.godot/imported/DBShotgunText.png-ada79bbc243267ebc9d93b215bb37f39.s3tc.ctex"
+path.s3tc="res://.godot/imported/DBShotgunText.png-08f88df58844dee701ddbf74824ae410.s3tc.ctex"
+path.etc2="res://.godot/imported/DBShotgunText.png-08f88df58844dee701ddbf74824ae410.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/DoubleBarrelShotgun/textures/DBShotgunText.png"
-dest_files=["res://.godot/imported/DBShotgunText.png-ada79bbc243267ebc9d93b215bb37f39.s3tc.ctex"]
+source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/DoubleBarrelShotgun/Textures/DBShotgunText.png"
+dest_files=["res://.godot/imported/DBShotgunText.png-08f88df58844dee701ddbf74824ae410.s3tc.ctex", "res://.godot/imported/DBShotgunText.png-08f88df58844dee701ddbf74824ae410.etc2.ctex"]
 
 [params]
 

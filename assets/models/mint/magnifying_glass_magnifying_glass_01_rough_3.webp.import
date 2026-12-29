@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b81agspn6f5hy"
 path.s3tc="res://.godot/imported/magnifying_glass_magnifying_glass_01_rough_3.webp-962ac104599e13d7b86cf56a5f75afcd.s3tc.ctex"
+path.etc2="res://.godot/imported/magnifying_glass_magnifying_glass_01_rough_3.webp-962ac104599e13d7b86cf56a5f75afcd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/mint/magnifying_glass_magnifying_glass_01_rough_3.webp"
-dest_files=["res://.godot/imported/magnifying_glass_magnifying_glass_01_rough_3.webp-962ac104599e13d7b86cf56a5f75afcd.s3tc.ctex"]
+dest_files=["res://.godot/imported/magnifying_glass_magnifying_glass_01_rough_3.webp-962ac104599e13d7b86cf56a5f75afcd.s3tc.ctex", "res://.godot/imported/magnifying_glass_magnifying_glass_01_rough_3.webp-962ac104599e13d7b86cf56a5f75afcd.etc2.ctex"]
 
 [params]
 

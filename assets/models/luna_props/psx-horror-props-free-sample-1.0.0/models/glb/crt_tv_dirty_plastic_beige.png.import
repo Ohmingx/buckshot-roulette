@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6iifm3prqvg"
 path.s3tc="res://.godot/imported/crt_tv_dirty_plastic_beige.png-f7218e7d5d63e4f0ed1a7602f36e6e56.s3tc.ctex"
+path.etc2="res://.godot/imported/crt_tv_dirty_plastic_beige.png-f7218e7d5d63e4f0ed1a7602f36e6e56.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/glb/crt_tv_dirty_plastic_beige.png"
-dest_files=["res://.godot/imported/crt_tv_dirty_plastic_beige.png-f7218e7d5d63e4f0ed1a7602f36e6e56.s3tc.ctex"]
+dest_files=["res://.godot/imported/crt_tv_dirty_plastic_beige.png-f7218e7d5d63e4f0ed1a7602f36e6e56.s3tc.ctex", "res://.godot/imported/crt_tv_dirty_plastic_beige.png-f7218e7d5d63e4f0ed1a7602f36e6e56.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rex1lfe3ohr6"
 path.s3tc="res://.godot/imported/Automatic-Ammo-Front_240px.png-5625670181de50e1bb339f617aa5232e.s3tc.ctex"
+path.etc2="res://.godot/imported/Automatic-Ammo-Front_240px.png-5625670181de50e1bb339f617aa5232e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/doctor_ammo_boxes/PSXAmmoBoxes/Automatic Ammo/Texture/Automatic-Ammo-Front_240px.png"
-dest_files=["res://.godot/imported/Automatic-Ammo-Front_240px.png-5625670181de50e1bb339f617aa5232e.s3tc.ctex"]
+dest_files=["res://.godot/imported/Automatic-Ammo-Front_240px.png-5625670181de50e1bb339f617aa5232e.s3tc.ctex", "res://.godot/imported/Automatic-Ammo-Front_240px.png-5625670181de50e1bb339f617aa5232e.etc2.ctex"]
 
 [params]
 

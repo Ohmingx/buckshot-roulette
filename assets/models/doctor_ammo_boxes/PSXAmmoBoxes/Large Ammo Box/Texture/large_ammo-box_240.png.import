@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0gea7oixsqc1"
 path.s3tc="res://.godot/imported/large_ammo-box_240.png-a290eccb641fad2e354fe896cf89834c.s3tc.ctex"
+path.etc2="res://.godot/imported/large_ammo-box_240.png-a290eccb641fad2e354fe896cf89834c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/doctor_ammo_boxes/PSXAmmoBoxes/Large Ammo Box/Texture/large_ammo-box_240.png"
-dest_files=["res://.godot/imported/large_ammo-box_240.png-a290eccb641fad2e354fe896cf89834c.s3tc.ctex"]
+dest_files=["res://.godot/imported/large_ammo-box_240.png-a290eccb641fad2e354fe896cf89834c.s3tc.ctex", "res://.godot/imported/large_ammo-box_240.png-a290eccb641fad2e354fe896cf89834c.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://xo02u7f4vgsc"
 path.s3tc="res://.godot/imported/RifleAmmoText_240.png-bff9667ae651d298a920c17db3ef7549.s3tc.ctex"
+path.etc2="res://.godot/imported/RifleAmmoText_240.png-bff9667ae651d298a920c17db3ef7549.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/doctor_ammo_boxes/PSXAmmoBoxes/Rifle Ammo/Textures/RifleAmmoText_240.png"
-dest_files=["res://.godot/imported/RifleAmmoText_240.png-bff9667ae651d298a920c17db3ef7549.s3tc.ctex"]
+dest_files=["res://.godot/imported/RifleAmmoText_240.png-bff9667ae651d298a920c17db3ef7549.s3tc.ctex", "res://.godot/imported/RifleAmmoText_240.png-bff9667ae651d298a920c17db3ef7549.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://uk7lppfpylgl"
 path.s3tc="res://.godot/imported/crt_tv_0.png-3376750db987e72f0f2fbd8f52692ed1.s3tc.ctex"
+path.etc2="res://.godot/imported/crt_tv_0.png-3376750db987e72f0f2fbd8f52692ed1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/fbx/crt_tv_0.png"
-dest_files=["res://.godot/imported/crt_tv_0.png-3376750db987e72f0f2fbd8f52692ed1.s3tc.ctex"]
+dest_files=["res://.godot/imported/crt_tv_0.png-3376750db987e72f0f2fbd8f52692ed1.s3tc.ctex", "res://.godot/imported/crt_tv_0.png-3376750db987e72f0f2fbd8f52692ed1.etc2.ctex"]
 
 [params]
 

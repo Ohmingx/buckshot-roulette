@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://beh4waw0oot1"
 path.s3tc="res://.godot/imported/hand_saw_diffuse.jpg-88da77d2bede5855b0b8aa253b2e1266.s3tc.ctex"
+path.etc2="res://.godot/imported/hand_saw_diffuse.jpg-88da77d2bede5855b0b8aa253b2e1266.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/mint/hand_saw_diffuse.jpg"
-dest_files=["res://.godot/imported/hand_saw_diffuse.jpg-88da77d2bede5855b0b8aa253b2e1266.s3tc.ctex"]
+dest_files=["res://.godot/imported/hand_saw_diffuse.jpg-88da77d2bede5855b0b8aa253b2e1266.s3tc.ctex", "res://.godot/imported/hand_saw_diffuse.jpg-88da77d2bede5855b0b8aa253b2e1266.etc2.ctex"]
 
 [params]
 

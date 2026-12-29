@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://fvh0wg1o2ppu"
 path.s3tc="res://.godot/imported/lamp_cage_drain_grate_deteriorated.png-9dc2f32a8afe91be45366f25f2e349f5.s3tc.ctex"
+path.etc2="res://.godot/imported/lamp_cage_drain_grate_deteriorated.png-9dc2f32a8afe91be45366f25f2e349f5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/glb/lamp_cage_drain_grate_deteriorated.png"
-dest_files=["res://.godot/imported/lamp_cage_drain_grate_deteriorated.png-9dc2f32a8afe91be45366f25f2e349f5.s3tc.ctex"]
+dest_files=["res://.godot/imported/lamp_cage_drain_grate_deteriorated.png-9dc2f32a8afe91be45366f25f2e349f5.s3tc.ctex", "res://.godot/imported/lamp_cage_drain_grate_deteriorated.png-9dc2f32a8afe91be45366f25f2e349f5.etc2.ctex"]
 
 [params]
 

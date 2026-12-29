@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bws1hrxfguo0"
 path.s3tc="res://.godot/imported/chair_waiting_antislip_beige_worn.png-b369fca8c38fb1ac4dad766f79e9a728.s3tc.ctex"
+path.etc2="res://.godot/imported/chair_waiting_antislip_beige_worn.png-b369fca8c38fb1ac4dad766f79e9a728.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/glb/chair_waiting_antislip_beige_worn.png"
-dest_files=["res://.godot/imported/chair_waiting_antislip_beige_worn.png-b369fca8c38fb1ac4dad766f79e9a728.s3tc.ctex"]
+dest_files=["res://.godot/imported/chair_waiting_antislip_beige_worn.png-b369fca8c38fb1ac4dad766f79e9a728.s3tc.ctex", "res://.godot/imported/chair_waiting_antislip_beige_worn.png-b369fca8c38fb1ac4dad766f79e9a728.etc2.ctex"]
 
 [params]
 

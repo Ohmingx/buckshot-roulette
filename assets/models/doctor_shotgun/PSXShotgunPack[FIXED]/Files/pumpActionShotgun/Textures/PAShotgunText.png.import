@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gd7e5h66soj1"
-path.s3tc="res://.godot/imported/PAShotgunText.png-94494e400c3324a9e68af198766f9d81.s3tc.ctex"
+path.s3tc="res://.godot/imported/PAShotgunText.png-3788225c3e6e32a02427110cdd8a50f9.s3tc.ctex"
+path.etc2="res://.godot/imported/PAShotgunText.png-3788225c3e6e32a02427110cdd8a50f9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/pumpActionShotgun/textures/PAShotgunText.png"
-dest_files=["res://.godot/imported/PAShotgunText.png-94494e400c3324a9e68af198766f9d81.s3tc.ctex"]
+source_file="res://assets/models/doctor_shotgun/PSXShotgunPack[FIXED]/Files/pumpActionShotgun/Textures/PAShotgunText.png"
+dest_files=["res://.godot/imported/PAShotgunText.png-3788225c3e6e32a02427110cdd8a50f9.s3tc.ctex", "res://.godot/imported/PAShotgunText.png-3788225c3e6e32a02427110cdd8a50f9.etc2.ctex"]
 
 [params]
 

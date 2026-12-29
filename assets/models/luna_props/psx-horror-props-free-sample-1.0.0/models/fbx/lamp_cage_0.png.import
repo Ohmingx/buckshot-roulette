@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bskyy1gh7oo8o"
 path.s3tc="res://.godot/imported/lamp_cage_0.png-83391ee963615a2c579b49a05f3ebc2f.s3tc.ctex"
+path.etc2="res://.godot/imported/lamp_cage_0.png-83391ee963615a2c579b49a05f3ebc2f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/luna_props/psx-horror-props-free-sample-1.0.0/models/fbx/lamp_cage_0.png"
-dest_files=["res://.godot/imported/lamp_cage_0.png-83391ee963615a2c579b49a05f3ebc2f.s3tc.ctex"]
+dest_files=["res://.godot/imported/lamp_cage_0.png-83391ee963615a2c579b49a05f3ebc2f.s3tc.ctex", "res://.godot/imported/lamp_cage_0.png-83391ee963615a2c579b49a05f3ebc2f.etc2.ctex"]
 
 [params]
 
