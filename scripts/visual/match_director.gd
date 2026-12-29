@@ -9,6 +9,8 @@ extends Node
 @export var charge_monitor: ChargeMonitor
 @export var hud: HUDOverlay
 @export var audio: AudioDirector
+@export var items_presenter: TableItemsPresenter
+@export var start_round_override: int = 1
 
 var _aiming_shotgun: bool = false
 var _busy_sequence: bool = false
@@ -40,13 +42,19 @@ func _resolve_dependencies() -> void:
 		hud = get_node_or_null("HUDLayer") as HUDOverlay
 	if audio == null:
 		audio = get_node_or_null("AudioDirector") as AudioDirector
+	if items_presenter == null:
+		items_presenter = get_node_or_null("TableItemsPresenter") as TableItemsPresenter
 
 
 func _begin_match() -> void:
 	if controller == null:
 		return
+	await get_tree().process_frame
 	controller.auto_advance = false
-	controller.start_new_match()
+	if start_round_override > 1:
+		controller.start_round(start_round_override)
+	else:
+		controller.start_new_match()
 
 
 func _connect_signals() -> void:
@@ -54,6 +62,7 @@ func _connect_signals() -> void:
 		controller.match_started.connect(_on_match_started)
 		controller.round_started.connect(_on_round_started)
 		controller.shells_loaded.connect(_on_shells_loaded)
+		controller.items_distributed.connect(_on_items_distributed)
 		controller.turn_changed.connect(_on_turn_changed)
 		controller.turn_skipped_by_cuffs.connect(_on_turn_skipped_by_cuffs)
 		controller.item_used.connect(_on_item_used)
@@ -92,6 +101,8 @@ func _on_match_started() -> void:
 
 func _on_round_started(round_number: int, _max_hp: int, _items_per_load: int, _has_sudden_death: bool) -> void:
 	_aiming_shotgun = false
+	if items_presenter != null and controller != null:
+		items_presenter.sync_items(controller.state.player_items, controller.state.dealer_items)
 	if hud != null:
 		hud.set_aim_prompt_visible(false)
 		hud.show_toast("ROUND %d" % round_number, 1.5)
@@ -102,6 +113,8 @@ func _on_shells_loaded(live_count: int, blank_count: int, _load_index: int) -> v
 	_aiming_shotgun = false
 	if shotgun_rig != null:
 		shotgun_rig.set_sawed(false)
+	if items_presenter != null:
+		items_presenter.show_shell_reveal_tray(live_count, blank_count)
 	if audio != null:
 		audio.play_rack()
 	if hud != null:
@@ -112,11 +125,18 @@ func _on_shells_loaded(live_count: int, blank_count: int, _load_index: int) -> v
 	_schedule_shell_reveal_finish()
 
 
+func _on_items_distributed(_player_new: Array[int], _dealer_new: Array[int]) -> void:
+	if items_presenter != null and controller != null:
+		items_presenter.sync_items(controller.state.player_items, controller.state.dealer_items)
+
+
 func _schedule_shell_reveal_finish() -> void:
 	_active_shell_reveal_id += 1
 	var my_id: int = _active_shell_reveal_id
 	await get_tree().create_timer(1.8).timeout
 	if my_id == _active_shell_reveal_id and controller != null:
+		if items_presenter != null:
+			items_presenter.hide_shell_reveal_tray()
 		controller.finish_shell_reveal()
 
 
@@ -150,6 +170,9 @@ func _on_item_used(actor: int, item_type: int, _slot_index: int, details: Dictio
 			audio.play_shell_eject()
 		else:
 			audio.play_item_use()
+
+	if items_presenter != null and controller != null:
+		items_presenter.sync_items(controller.state.player_items, controller.state.dealer_items)
 
 	if item_type == int(GameTypes.ItemType.HAND_SAW) and shotgun_rig != null:
 		shotgun_rig.set_sawed(true)
@@ -219,6 +242,9 @@ func _on_hovered_changed(target_kind: String, payload: int) -> void:
 		shotgun_rig.set_highlighted(can_player_act and not _aiming_shotgun and target_kind == "shotgun")
 	if dealer_rig != null:
 		dealer_rig.set_highlighted(can_player_act and _aiming_shotgun and target_kind == "dealer")
+	if items_presenter != null:
+		var hover_slot: int = payload if (can_player_act and not _aiming_shotgun and target_kind == "item_slot") else -1
+		items_presenter.set_hovered_slot(hover_slot)
 
 	if hud != null and can_player_act:
 		if _aiming_shotgun:

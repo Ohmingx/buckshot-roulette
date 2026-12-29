@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b4dwk8lufbdnv" path="res://scripts/visual/table_raycaster.gd" id="7_trceg"]
 [ext_resource type="Script" uid="uid://bx1q7384ks6oj" path="res://scripts/visual/charge_monitor.gd" id="8_a8y0u"]
 [ext_resource type="Script" uid="uid://biretckknvwyp" path="res://scripts/visual/hud_overlay.gd" id="9_jkv2x"]
+[ext_resource type="Script" uid="uid://ds5rakloivp2e" path="res://scripts/visual/table_items_presenter.gd" id="10_choun"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -367,3 +368,6 @@ script = ExtResource("8_a8y0u")
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=514477469]
 script = ExtResource("9_jkv2x")
+
+[node name="TableItemsPresenter" type="Node3D" parent="." unique_id=634807200]
+script = ExtResource("10_choun")
