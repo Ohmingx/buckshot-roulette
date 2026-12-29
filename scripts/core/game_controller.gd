@@ -209,6 +209,20 @@ func complete_pending_action() -> void:
 		_begin_turn(GameTypes.other_owner(_pending_shooter))
 
 
+func step_dealer_ai() -> Dictionary:
+	if state.phase != GameTypes.RoundPhase.DEALER_TURN:
+		return {"ok": false, "reason": "Not Dealer's turn."}
+	var decision: Dictionary = DealerAI.choose_action(state)
+	var action: String = str(decision.get("action", "shoot"))
+	if action == "use_item":
+		var slot: int = int(decision.get("slot_index", -1))
+		var res: Dictionary = use_item(GameTypes.TurnOwner.DEALER, slot)
+		return {"ok": bool(res.get("ok", false)), "decision": decision, "result": res}
+	var target: GameTypes.ShootTarget = int(decision.get("target", int(GameTypes.ShootTarget.PLAYER))) as GameTypes.ShootTarget
+	var shot_res: Dictionary = shoot(GameTypes.TurnOwner.DEALER, target)
+	return {"ok": bool(shot_res.get("ok", false)), "decision": decision, "result": shot_res}
+
+
 func load_explicit_shells_for_test(shells: Array[GameTypes.ShellType]) -> void:
 	var counts: Dictionary = chamber.load_explicit(shells)
 	state.chamber_live_remaining = int(counts["live"])

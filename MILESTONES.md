@@ -15,9 +15,9 @@
   - **Files:** `res://scripts/core/game_types.gd`, `res://scripts/core/game_state.gd`, `res://scripts/core/shell_chamber.gd`, `res://scripts/core/item_effects.gd`, `res://scripts/core/game_controller.gd`, `res://tests/test_core_rules.gd`, `res://tests/test_runner.tscn`
   - **Verification Note:** Passed `96` assertions in Beckett (`play_scene` on `res://tests/test_runner.tscn`), 0 errors in `game_logs`/`logs_read`.
 
-- [ ] **Milestone 2: Probability-Optimal Dealer AI**
+- [x] **Milestone 2: Probability-Optimal Dealer AI**
   - **Files:** `res://scripts/core/dealer_ai.gd`, `res://scripts/core/game_controller.gd` (AI turn hook), `res://tests/test_dealer_ai.gd`, `res://tests/test_runner.tscn`
-  - **Verification Note:** _Pending_
+  - **Verification Note:** Passed `142` Dealer AI assertions (+ `96` core assertions) via Beckett `play_scene("res://tests/test_runner.tscn")`, 0 errors in `game_logs`/`logs_read`.
 
 - [ ] **Milestone 3: Greybox Room, Overhead Lighting & Retro Shader (`res://scenes/main.tscn`)**
   - **Files:** `project.godot` (`run/main_scene`), `res://shaders/retro_horror.gdshader`, `res://scenes/main.tscn`
